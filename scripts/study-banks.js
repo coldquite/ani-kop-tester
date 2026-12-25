@@ -49,17 +49,13 @@
         zkouska: {
             groups: [
                 group("exam-historical", "Historické otázky",
-                    "Starší tester a FIT Wiki. P9/P10 bez příkladů.",
+                    "Historické otázky po redakční revizi. P9/P10 bez příkladů.",
                     [set("exam-all-2026", "Všechny historické otázky · P7–P12")]
                         .concat(Object.keys(global.kopExamSets.titles).map(function (lecture) {
                             return set("exam-lecture-" + lecture, "P" + lecture + " · " + global.kopExamSets.titles[lecture]);
                         })))
             ],
-            read: function (id) {
-                if (!id || id.indexOf("exam-") !== 0) return [];
-                return global.kopExamSets.getQuestions(id)
-                    .concat(global.kopWikiExamSets.getQuestions(id.replace(/^exam-/, "wiki-")));
-            }
+            read: global.kopExamEditorial.getQuestions
         }
     };
     function resolve(mode, request) {
@@ -89,7 +85,7 @@
         if (mode) query.set("mode", mode);
         if (id) query.set("set", id);
         // Keep navigation on this UI revision even while GitHub Pages/CDN caches older HTML.
-        query.set("v", "unified-exam-1");
+        query.set("v", "exam-editorial-1");
         return path + "?" + query.toString();
     }
     var p = new URLSearchParams(global.location.search);

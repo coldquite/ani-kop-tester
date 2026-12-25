@@ -11,7 +11,7 @@ const run = file => vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8
 ['scripts/questions.js', 'scripts/exam/exam-questions-converted.js',
  ...Array.from({length:6}, (_, i) => 'scripts/ai-generated/lecture-0' + (i + 1) + '.js'),
  'scripts/pdf-prep-questions.js', 'scripts/reported-questions-2026-11.js',
- 'scripts/image-paths.js', 'scripts/question-sets.js', 'scripts/exam/wiki-exam-2026.js', 'scripts/exam/exam-2026-selection.js', 'scripts/study-banks.js'].forEach(run);
+ 'scripts/image-paths.js', 'scripts/question-sets.js', 'scripts/exam/wiki-exam-2026.js', 'scripts/exam/exam-2026-selection.js', 'scripts/exam/exam-editorial-2026.js', 'scripts/study-banks.js'].forEach(run);
 const {resolve, banks, sourceCount, url} = ctx.kopStudy;
 const primary = banks.zapocet.groups;
 const outside = banks.zapocet.outside.sets.map(s => s.id);
@@ -40,12 +40,12 @@ for (const id of credit) {
   assert.equal(r.id, id);
   assert.deepEqual(r.questions, ctx.kopQuestionSets.getQuestions(id));
   assert.equal(resolve(null,id).id, id);
-  assert.equal(resolve('zkouska', id).questions.length, 109);
+  assert.equal(resolve('zkouska', id).questions.length, 67);
   assert.equal(resolve('zkouska', id).id, 'exam-all-2026');
   for (const page of ['index.html','overview.html']) {
     const p = new URL(url(page, r.mode, r.id), 'https://example.test/').searchParams;
     assert.equal(resolve(p.get('mode'),p.get('set')).id, id);
-    assert.equal(p.get('v'),'unified-exam-1');
+    assert.equal(p.get('v'),'exam-editorial-1');
   }
 }
 assert.equal(resolve(null, 'assessment').id, 'midterm');
@@ -60,11 +60,11 @@ assert.equal(examGroup.length, 1);
 const merged = resolve('zkouska', null).questions;
 const ex = ctx.kopExamSets.getQuestions('exam-all-2026');
 assert.equal(ex.length, 57);
-assert.equal(merged.length, 109);
-assert.equal(new Set(merged.map(q=>q.id)).size,109);
-assert.equal(sourceCount(banks.zkouska, examGroup[0]),109);
+assert.equal(merged.length, 67);
+assert.equal(new Set(merged.map(q=>q.id)).size,67);
+assert.equal(sourceCount(banks.zkouska, examGroup[0]),67);
 assert.equal(new Set(ex.map(q=>q.examSource)).size,57);
-assert.deepEqual([7,8,9,10,11,12].map(i=>resolve('zkouska','exam-lecture-'+i).questions.length),[5,18,16,33,0,37]);
+assert.deepEqual([7,8,9,10,11,12].map(i=>resolve('zkouska','exam-lecture-'+i).questions.length),[5,11,13,23,0,15]);
 assert.deepEqual(new Set(merged),new Set(examGroup[0].sets.slice(1).flatMap(s=>resolve('zkouska',s.id).questions)));
 for (const set of examGroup[0].sets) {
   const historical=resolve('zkouska',set.id.replace(/^exam-/, 'wiki-'));
@@ -93,15 +93,43 @@ assert.deepEqual(Array.from(entries.filter(x=>x.answer||x.correct), x=>x.ref).so
 for (const value of ['assessment','exam','lecture-11','unknown',null]) {
   const r = resolve('zkouska', value);
   assert.equal(r.id,'exam-all-2026');
-  assert.equal(r.questions.length,109);
+  assert.equal(r.questions.length,67);
   assert.equal(r.outsideScope,false);
-  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-all-2026&v=unified-exam-1');
+  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-all-2026&v=exam-editorial-1');
 }
 assert.equal(resolve('zapocet','exam-lecture-7').id,'midterm');
 assert.equal(resolve('zkouska','exam-lecture-11').questions.length,0);
 assert.equal(readExam('midterm').length,0);
 const wikiSet=ctx.kopWikiExamSets.getQuestions('wiki-all-2026');
-assert.deepEqual(merged,ex.concat(wikiSet));
+const editorial=ctx.kopExamEditorial;
+const raw=ex.concat(wikiSet);
+assert.equal(raw.length,109);
+assert.equal(Object.keys(editorial.excluded).length,42);
+assert.equal(Object.keys(editorial.corrections).length,19);
+assert.deepEqual(Array.from(merged,q=>q.examSource),Array.from(raw.filter(q=>!Object.hasOwn(editorial.excluded,q.examSource)),q=>q.examSource));
+assert.equal(merged.filter(q=>q.selfCheckOnly).length,13);
+assert.equal(new Set(merged.map(q=>q.examSource)).size,67);
+for(const q of merged) {
+  const prior=raw.find(r=>r.examSource===q.examSource);
+  assert.ok(prior);
+  assert.deepEqual(q.correct,prior.correct);
+  assert.equal(q.examLecture,prior.examLecture);
+  assert.equal(q.id,prior.id);
+  assert.ok(q.note.startsWith(prior.note));
+  assert.ok(!q.aiNote && !activeSignatures.has(JSON.stringify([q.question,q.answers||null])));
+  const correction=editorial.corrections[q.examSource];
+  if(correction) {
+    assert.ok(q.note.includes(correction.reason));
+    if(correction.answers)for(const [k,v] of Object.entries(correction.answers))assert.equal(q.answers[k],v);
+    if(correction.question)assert.equal(q.question,correction.question);
+    if(correction.answer)assert.equal(q.answer,correction.answer);
+  } else assert.equal(q,prior);
+}
+const reviewRows=fs.readFileSync(path.join(root,'docs/exam-editorial-audit-2026-12-25.md'),'utf8').split(/\n/).filter(x=>x.startsWith('| `'));
+assert.equal(reviewRows.length,109);
+assert.equal(reviewRows.filter(x=>x.includes('| Vyřazeno |')).length,42);
+assert.equal(reviewRows.filter(x=>x.includes('| Upřesněno |')).length,19);
+assert.deepEqual(reviewRows.map(x=>x.split('`')[1]).sort(),Array.from(raw,q=>q.examSource).sort());
 const wiki=ctx.kopWikiExamSets;
 assert.equal(wikiSet.length,wiki.entries.length);
 assert.equal(wikiSet.length,52);
@@ -153,4 +181,4 @@ for (const file of ['index.html','overview.html']) {
   assert.ok(html.includes('scripts/study-banks.js') && html.includes('scripts/study-picker.js'));
   assert.ok(!html.includes('<optgroup'));
 }
-console.log(`PASS: 424 unchanged records, 32 original sets, both routes, legacy aliases, four primary credit sources, separate archive, 57 upstream and ${wikiSet.length} additional audited questions in one exam pool (109), old Wiki links enter the same topic, no active-bank overlap.`);
+console.log(`PASS: 424 unchanged records, 32 original sets, both routes, legacy aliases, four primary credit sources, separate archive, 109 archived source cards preserved; 67 active after 42 exclusions and 19 clarifications; old Wiki links enter the same topic, no active-bank overlap.`);
