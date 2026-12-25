@@ -6,7 +6,7 @@ Webová aplikace pro procvičování otázek z předmětu ANI-KOP.
 
 ## Použití
 
-V [testeru](https://coldquite.github.io/ani-kop-tester/) zvolte **Zápočet**, původ otázek a sadu či téma. Číslo v závorce je počet otázek. Běžná příprava odděluje čtyři zdroje: 98 starších testových otázek k P1–P6, 34 rekonstrukcí ze studentských zpráv 2026, 125 AI otázek podle přednášek 2026 a 15 doplňkových otázek ze staršího přípravného PDF. **Přehled otázek** otevře tutéž sadu s vyhledáváním. [Zkouška](https://coldquite.github.io/ani-kop-tester/?mode=zkouska&v=exam-2026-p1) je samostatný režim: 57 vybraných starších otázek z testeru A. Sršně, podle rozsahu písemné zkoušky ANI-KOP 2026 (P7–P12, P9/P10 bez příkladů). Nejde o potvrzená zadání roku 2026; P11 zatím nemá otázky. [Rozsah a úplný audit zdrojů](docs/exam-scope-audit-2026-12-25.md).
+V [testeru](https://coldquite.github.io/ani-kop-tester/) zvolte **Zápočet**, původ otázek a sadu či téma. Číslo v závorce je počet otázek. Běžná příprava odděluje čtyři zdroje: 98 starších testových otázek k P1–P6, 34 rekonstrukcí ze studentských zpráv 2026, 125 AI otázek podle přednášek 2026 a 15 doplňkových otázek ze staršího přípravného PDF. **Přehled otázek** otevře tutéž sadu s vyhledáváním. [Zkouška](https://coldquite.github.io/ani-kop-tester/?mode=zkouska&v=wiki-exam-2026-2) je samostatný režim: 57 vybraných starších otázek z testeru A. Sršně a [52 dalších historických karet z FIT Wiki a sbírek](https://coldquite.github.io/ani-kop-tester/?mode=zkouska&set=wiki-all-2026&v=wiki-exam-2026-2), celkem 109 (35 z dodaných souborů, 17 z přímého online auditu). Písemná zkouška ANI-KOP 2026: P7–P12, P9/P10 bez příkladů. Nejde o potvrzená zadání roku 2026; P11 zatím nemá otázky. [Audit testeru](docs/exam-scope-audit-2026-12-25.md) · [Audit dodaných materiálů FIT Wiki, klasifikace a atribuce](docs/wiki-exam-audit-2026-12-25.md) · [Kompletní online audit historických zápočtů, zkoušek a sbírek](docs/wiki-online-audit-2026-12-25.md).
 
 ### Sady otázek
 
@@ -36,6 +36,7 @@ Aplikace je statická a lze ji nasadit pomocí GitHub Pages.
 - `scripts/question-sets.js` – původní tematická klasifikace zápočtových sad
 - `scripts/study-banks.js` – oddělené banky režimů, skupiny, společný výběr a adresy pro obě stránky
 - `scripts/exam/exam-2026-selection.js` – auditovaný výběr původních otázek, odkazy na zdroje, korekce pouze pro Zkoušku; žádná kopie banky ani vygenerované otázky
+- `scripts/exam/wiki-exam-2026.js` – samostatný doplněk z historických zkoušek FIT Wiki a dodané sbírky; původ a korekce podle aktuálních přednášek, u nejednoznačných úloh nehodnocená sebekontrola
 - `scripts/study-picker.js` – přepínač režimů a výběr sady
 
 ## Rekonstrukce ze studentských zpráv z listopadu 2026

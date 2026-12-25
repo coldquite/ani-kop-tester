@@ -1,0 +1,402 @@
+source,location,lecture,decision,target,note
+S001,"B, 5.2.2015, p2",P9,mimo-příklady,,Pouze konec otevřeného zadání SA; předchozí strana S002.
+S002,"B, 5.2.2015 Q1",P10,mimo-osnovu,,"Bayesovská optimalizace: tvorba generace, jen přehled v KOP09."
+S002,B Q2,P12,přijato-sebekontrola,p12-two-zero-n-indices,Dvojice klíčů 0…n; historické zadání neuvádí cenu práce na položku.
+S002,B Q3,P9,mimo-osnovu,,"Tabu, dlouhodobá paměť."
+S002,B Q4,P10,stejný-cíl,E88,"(1+1), tentýž výběr jako první zlepšení."
+S002,B Q5,P8,stejný-cíl,E57,"Srovnání randomizovaných plánovačů; opakování, praktické instance."
+S002,B Q6,P9,mimo-příklady,,Stavový prostor pro konkrétní robotí plán (SA).
+S003,"A, 26.1.2015 p2",P10,mimo-příklady,,Ručně psané řešení konkrétního návrhu GA; bez dalšího zadání.
+S004,"A, 26.1.2015 Q1",P10,mimo-osnovu,,"Bayesovský model, dřívější látka."
+S004,A Q2,P12,nejasné,p12-first-vertices-with-k,"První m uzlů a různé K, chybí rozsah a cena."
+S004,A Q3,P9,mimo-osnovu,,"Tabu, prahová vzdálenost cesty."
+S004,A Q4,P10,přijato,p10-speed-up-mutation-divergence,Samostatná odlišná možnost o mutaci k zabránění divergence.
+S004,A Q5,P8,stejný-cíl,E45,"Počáteční teplota: experimentální návrh, odlišné distraktory."
+S004,A Q6,P10,mimo-příklady,,"Minimální kapacita registrů, návrh simulované evoluce; pokračování S003."
+S005,"A, 13.1.2015 Q1",P10,mimo-osnovu,,"fmGA, reprezentace."
+S005,A Q2,P12,přijato,p12-edge-power-set,"Podmnožiny hran, všechny v nejhorším případě."
+S005,A Q3,P9,mimo-osnovu,,"Tabu, Hammingova vzdálenost."
+S005,A Q4,P10,stejný-cíl,E23,"Snížení tlaku před zvýšením mutace, možná divergence."
+S005,A Q5,P8,stejný-cíl,E45,Experiment počáteční teploty; stejné metriky.
+S005,A Q6,P10,mimo-příklady,,"Maximální počet disjunktních cest, konkrétní návrh evoluce."
+S005,B,—,neúplné,,Pouze prázdné nadpisy.
+S006,"A, 8.1.2015 Q1",P10,stejný-cíl,E20,Vstup evolučního programování.
+S006,A Q2,P12,přijato-sebekontrola,p12-vertex-edge-no-cost,"(p,q), chybí cena a počet potřebných klíčů."
+S006,A Q3,P10,stejný-cíl,E29,"Přímá regulace turnajem; jedna možnost chybí, úplné znění v S023 Q3."
+S006,A Q4,—,neúplné,,Vlastní otázka i možnosti jsou ?? .
+S006,A Q5,P8,stejný-cíl,E45,"Chybí D, doložená úplná příbuzná varianta S023 Q5."
+S006,A Q6,P10,mimo-příklady,,Minimální regulární výraz pro simulovanou evoluci.
+S007,"B, 18.12.2014 Q1",P12,nejasné,,Podmnožina podproblémů bez počtu nutných výpočtů.
+S007,B Q2,P9,mimo-osnovu,,"Tabu, Hammingova vzdálenost."
+S007,B Q3,P8,nejasné,E61,Nespecifikovaná teorie o vlastnostech instance (E89).
+S007,B Q4,P9,mimo-příklady,,"Transformace stromu, výslovně SA."
+S007,A,—,neúplné,,Jen nadpis.
+S008,"A/B, 19.2.2016 uzavřené",—,neúplné,,Pouze TODO.
+S008,B otevřená,P9,mimo-příklady,,"Posouvání kamenů, SA; část čísel chybí."
+S009,"A, 28.1.2016 Q2",P12,neúplné,,Úprava S006 Q2 s konstantní cenou; chybí jedna možnost.
+S009,A Q3,P9,mimo-osnovu,,Úloha tabu.
+S009,A/B ostatní,—,neúplné,,"Jen odkazy na starší varianty, nevytvářet nové otázky."
+S010,"25.1.2016, p1 obrázky 1–2",—,ověřeno-online,online-dp-vertices-prefix-omega,"Původní paa.jpg a paa2.jpg ověřeny; A2 je nová podmíněná DP sebekontrola, A1/A3 mimo osnovu, A4/E25 a A5/E45 shodný cíl, A6 konkrétní simulovaná evoluce mimo příklady."
+S011,"B, 14.1.2016 Q1",P10,neúplné,,fmGA stem/volby chybí; již mimo osnovu.
+S011,B Q2,P12,nejasné,p12-minus-one,Dvě podinstance n−1 bez uvedené ceny; plnější S029 p25.
+S011,B Q3,P9,mimo-osnovu,,"Tabu, Hammingova vzdálenost."
+S011,B Q4,P10,nejasné,,40% mutace sama neurčuje chování; historický klíč nepřenášíme.
+S011,B Q5,P8,stejný-cíl,E57/E58,"Stejný experiment s časovým rozpočtem, ne další nezávislá karta."
+S011,B Q6,P9,mimo-příklady,,"Rozmístění modulů, návrh SA."
+S012,"A, 24.1.2017 Q1",P10,mimo-osnovu,,Bayesovský model.
+S012,A Q2,P12,přijato,p12-n-log-p,Počet podinstancí Θ(log P).
+S012,A Q3,P9,mimo-osnovu,,"Tabu, Hammingův práh K."
+S012,A Q4,P10,přijato,p10-inversion,"Inverze, shoda s pozdějšími variantami."
+S012,A Q5,P9,mimo-příklady,,"Konkrétní průběh SA, nejednoznačná příčina (E86)."
+S012,A Q6,P9/P10,neúplné,,"Počátek konkrétního problému minimálního rozhodovacího stromu; zadání požadovaného algoritmu na fotografii chybí, neodvozujeme ho."
+S012,B Q1,P10,mimo-osnovu,,Referenční jedinec fmGA.
+S012,B Q2,P12,přijato,p12-fixed-edge-prefix,"První m−1 hran, Θ(log M), nikoli libovolné hrany."
+S012,B Q3,P9,mimo-osnovu,,"Tabu, změna k pro intenzifikaci."
+S012,B Q4,P10,stejný-cíl,E25,Urychlení konvergence.
+S012,B Q5,P8,stejný-cíl,E31,Přímé experimentální ověření řízení selekčního tlaku.
+S012,B Q6,P9,mimo-příklady,,Návrh konkrétní heuristiky; komentář studenta o stromu.
+S013,9.1.2017 p2–3,P8–P12,vložený-dublikát,S002/S001,"Stejné fotografie roku 2015, komentář ke konkrétnímu SA; report uvádí opakované zadání, nikoli nová fotografie."
+S014,"D, 5.2.2018 Q1",P10,mimo-osnovu,,fmGA stavební bloky.
+S014,D Q2,P12,přijato-sebekontrola,p12-subgraph-log,"Podgraf nejvýše log₂ n vrcholů, není automaticky polynom."
+S014,D Q3,P9,mimo-osnovu,,"Tabu, aspirace."
+S014,D Q4,P10,přijato,p10-roulette-rank-scaling,"Ruleta, ranking i lineární škálování."
+S014,D Q5,P8,přijato,p8-ga-selection-pressure-eval,Hodnocení celé aplikace GA.
+S014,D Q6,P12,přijato,p12-tree-global-2018,Konkrétní globální dekompozice je v rozsahu P12.
+S015,"B, 14.2.2019 Q1",P10,mimo-osnovu,,Teorie stavebních bloků/schémat.
+S015,B Q2,P12,nejasné,p12-subset-upper-no-step,"Všechny podmnožiny, neudána cena práce."
+S015,B Q3,P9,mimo-osnovu,,"Tabu, dvojzáměna Hamiltonovy kružnice."
+S015,B Q4,P10,stejný-cíl,E26,Konvergence a divergence poblíž optima.
+S015,B Q5,P8,stejný-cíl,E58,"Pevný časový rozpočet, stejná formulace."
+S015,B Q6,—,neúplné,,Druhá stránka zadání není čitelně přiložena; konkrétní typ B6 nedovozujeme.
+S015,"A, p4–5 Q1–5",P8–P12,neúplné,,"Pouhá vzpomínka (fmGA, DP, tabu, experiment bez plných výroků)."
+S015,A Q6,P9,mimo-osnovu,,"Minimální routování, konkrétní tabu search."
+S016,"A/D 5.2.2019, Q6",P9/P10,neúplné,,"Pouze označení problému dynamické alokace, bez požadovaného algoritmu."
+S016,"B Q1–6, p1 obraz",P8–P12,vložený-dublikát,S017,"Tentýž snímek, podrobný rozpis S017."
+S016,C Q1,P9,stejný-cíl,E43,"Historický přepis mylně označuje opravu konfigurace jako relaxaci; KOP09 s.9–11, ne přebírat."
+S016,C Q2,P12,přijato,p12-halves-bit-size,"Jemná míra, O(n log M), počet vrcholů N."
+S016,C Q3,P9,mimo-osnovu,,"Tabu, pomalá konvergence a aspirace."
+S016,C Q4,P9,stejný-cíl,E54,Volba počáteční teploty.
+S016,C Q5,P8,přijato,p8-chaotic-one-run,Původní varianta jednoho běhu a chaotické závislosti.
+S016,C Q6 p3 obraz,P12,přijato,p12-memory-global,"Tentýž snímek S018; globální metoda, ne SA."
+S017,"B, 5.2.2019 Q1",P9,stejný-cíl,E43,"Relaxace, čtyři výroky ze širšího původního seznamu E43."
+S017,B Q2,P12,přijato,p12-half-linear-graph,"Dvě poloviny, O(n²) netěsná, ale korektní mez."
+S017,B Q3,P9,mimo-osnovu,,"Tabu, uváznutí."
+S017,B Q4,P10,stejný-cíl,E33,Volba selekčního tlaku.
+S017,B Q5,P8,stejný-cíl,E64,Experiment nezávislosti parametru.
+S017,B Q6,P9,mimo-příklady,,"Dynamická alokace paměti, zde explicitně SA, nikoli C6 globální metoda."
+S018,"C, 5.2.2019 Q1–5",P8–P12,vložený-dublikát,S016,Snímek totožný s vloženým p3; odlišná formulace Q1 také E43.
+S018,C Q6,P12,přijato,p12-memory-global,Původní formulace: konfigurační proměnné a globální dekompozice.
+S019,"A, 25.1.2019 Q1",P9,stejný-cíl,E43,Relaxace; diskuse není klíč.
+S019,A Q2,P12,přijato-sebekontrola,p12-permutation-no-all,"O(n) a libovolná podmnožina, neříká že se všechny počítají."
+S019,A Q3,P9,mimo-osnovu,,"Tabu, diverzifikace."
+S019,A Q4,P10,stejný-cíl,E32,Selekční tlak a mechanismy.
+S019,A Q5,P8,přijato,p8-chaotic-one-run,Foto p3; též kompletní S016 C5.
+S019,A Q6,P9,mimo-příklady,,"Nejkratší pojezd jeřábu, SA."
+S020,"A, 30.1.2020 uzavřené",—,neúplné,,Jen zpráva o opakování předchozích otázek.
+S020,A otevřená,P9,mimo-osnovu,,"Minimální sčítací procedura, explicitně tabu."
+S022,"A/B, 14.1.2020 uzavřené",—,neúplné,,Odkaz na starší otázky bez znění.
+S022,A/B otevřené,P9/P10,mimo-příklady,,"Bijekce vrcholů: návrh tabu/GA a fmGA, nikoli teorie."
+S023,"A, 9.1.2020 Q1",P10,stejný-cíl,E20,Reprezentace automatu v EP.
+S023,A Q2,P12,přijato-sebekontrola,p12-vertex-edge-no-cost,"Stejný (p,q) jako S006; historická kubická odpověď nepřiměřeně předpokládá cenu."
+S023,A Q3,P10,stejný-cíl,E29,"Turnaj, přímo velikost; úplná verze S006 Q3."
+S023,A Q4,P9,mimo-osnovu,,Typická úloha tabu.
+S023,A Q5,P8,stejný-cíl,E45,"Experiment, velikost/hloubka/opakování."
+S023,A Q6,P10,mimo-příklady,,"Minimální regulární výraz, konkrétní evoluce."
+S024,"12.1.2021, otevřená",P10,vložený-dublikát,S025 p5,"Minimální Booleova formule, návrh evoluce; mimo příklady."
+S025,12.1.2021 p1 obrázek 1,P12,přijato,p12-half-linear-graph,Stejná čtyřvolbová formulace jako S017 B2.
+S025,p1 obrázek 2,P9,mimo-osnovu,,"Tabu, dosud nevyzkoušený bit."
+S025,p1 obrázek 3,P10,nejasné,,"40% mutace, chybí další parametry."
+S025,p1 obrázek 4,P8,stejný-cíl,E63,Rozptyl mezi instancemi.
+S025,p1 obrázek 5,P10,mimo-příklady,,"Minimální plán robota, konkrétní evoluce."
+S025,p2 obrázek 1,P10,stejný-cíl,E20,EP reprezentace.
+S025,p2 obrázek 2,P12,přijato-sebekontrola,p12-subgraph-half,"Podgraf s nejvýše n/2 uzly, ne všechny nutně navštívené."
+S025,p2 obrázek 3,P9,mimo-osnovu,,"Tabu, Hamiltonova kružnice."
+S025,p2 obrázek 4,P9,stejný-cíl,E53,"Parametry SA, obecná teorie."
+S025,p2 obrázek 5,P8,stejný-cíl,E52,Experiment iterativní síly.
+S025,p3 obrázek 1,P10,mimo-osnovu,,fmGA operátory.
+S025,p3 obrázek 2,P12,přijato-sebekontrola,p12-vertex-edge-n-work,"(p,q), O(n) práce a dolní vs horní mez."
+S025,p3 obrázek 3,P9,mimo-osnovu,,"Tabu, aspirace."
+S025,p4 obrázek 1,P9,stejný-cíl,E54,Počáteční teplota.
+S025,p4 obrázek 2,P8,stejný-cíl,E57,"Experiment s plánovači, různé rozpočty."
+S025,p4 obrázek 3,P12,přijato,p12-tree-global-2021,Varianta transformace stromu navíc proměnné a obor.
+S025,p5 obraz,P10,mimo-příklady,,"Booleova formule, návrh evoluce; stejný S024."
+S026,3.2.2021 Q2,P9,stejný-cíl,E43,"Relaxace, doložená korekce volby „vést iterace“."
+S026,Q3,P12,přijato-sebekontrola,p12-undefined-k-m,"Neurčeno M v ceně Θ(log M), jinak původní klíč polynomiální."
+S026,Q4,P9,mimo-osnovu,,"Tabu, změna k."
+S026,Q5,P10,stejný-cíl,E24,Zpomalení konvergence.
+S026,Q6,P8,stejný-cíl,E44/E45,"Experimentální otázka, stejná rodina aktuálního testu."
+S026,Q7,P10,mimo-příklady,,"Kvadratické přiřazení, návrh simulované evoluce."
+S027,25.1.2022 Q2,P10,mimo-osnovu,,Bayesovská reprezentace.
+S027,Q3,P12,přijato-sebekontrola,p12-undefined-k-m,"Stejná úloha jako S026, kompletní historický Moodle klíč."
+S027,Q4,P9,mimo-osnovu,,"Tabu, Hammingův práh."
+S027,Q5,P10,přijato,p10-roulette-rank-scaling,"Ranking Nevím, správnost ověřena dle KOP10."
+S027,Q6,P8,stejný-cíl,E58,Moodle potvrzuje 1/3/4.
+S027,Q7,P10,mimo-příklady,,"Nejkratší pojezd jeřábu, návrh evoluce."
+S028,Q2,P10,mimo-osnovu,,Teorie stavebních bloků.
+S028,Q3,P12,přijato-sebekontrola,p12-undefined-k-m,Stejné zadání jako S027 Q3.
+S028,Q4,P9,mimo-osnovu,,"Tabu, konvergence."
+S028,Q5,P10,stejný-cíl,E26,Divergence u optima.
+S028,Q6,P8,stejný-cíl,E61,"Citlivost na charakteristiku, Moodle."
+S028,Q7,P9,mimo-příklady,,"Nejkratší pojezd jeřábu, SA."
+S029,p1–2 diskrétní rozmístění / obdélníkové pokrytí / TSP,P4,zápočet,E1,Tři samostatné skupiny konkrétních stavových/prohledávacích prostorů.
+S029,p2–3 fmGA fitness,P10,mimo-osnovu,,Vyhodnocování referenčním jedincem.
+S029,p3 ranking,P10,stejný-cíl,E12,Přesné původní znění.
+S029,p3 GA rozdílné hloubky,P10,stejný-cíl,E13,"Krajina, adaptace tlaku."
+S029,p3 silně souvislý graf,P9,stejný-cíl,E14,Obecná vlastnost heuristik.
+S029,p3 univerzální stochastický výběr,P10,stejný-cíl,E15,Konstanty škálování/rankingu.
+S029,p3–4 Bayes (4 otázky),P10,mimo-osnovu,,"Reprezentace, vznik generace a dvě varianty tvorby modelu; BOA jen historicky."
+S029,p5 DP může,P12,nejasné,,Nedostatečné rozlišení konkrétní spotřeby paměti od nejhorší meze.
+S029,"p5 (p,q) O(n)",P12,přijato-sebekontrola,p12-vertex-edge-n-work,O(n) není dolní mez. Příbuzná archivní A110.
+S029,"p5 (p,q) konstantní cena",P12,přijato-sebekontrola,p12-vertex-edge-constant,Příbuzná archivní A111; paměť bez hustoty není nutně kubická.
+S029,p5 podgraf nejvýše n/2,P12,přijato-sebekontrola,p12-subgraph-half,"Není určeno, které klíče se řeší."
+S029,p5–6 poslední otázka + osamocené volby,P12,ověřeno-online,online-dp-unbounded-p-constant,Úplný kmen a stejné možnosti byly nalezeny v původním zkkop.pdf z 6.1.2022 a v publikovaném vysvětlení; tento zdroj samotný zůstává neúplný.
+S029,p6 k-tice log N,P12,přijato,p12-binary-log,Logaritmický počet bitů; archivní A112 upravená verze.
+S029,"p6 graf a K, Θ(log M)",P12,přijato-sebekontrola,p12-undefined-k-m,"Původní Moodle klíč polynomiální, M nedefinováno."
+S029,p6 N-tice,P12,přijato,p12-binary-N,"Počet 2ᴺ, žádná popsaná možnost neplatí; archiv A113 je přeformulovaná."
+S029,p6–7 dvojice 0…n,P12,přijato-sebekontrola,p12-two-zero-n-indices,"Pouze počet položek, ne čas bez ceny jedné; verze S002 je úplnější."
+S029,p7 první ? hran,P12,neúplné,,Doslovný otazník v zadání.
+S029,p7 permutační Θ(n²),P12,přijato-sebekontrola,p12-all-subsets-square,Rozdíl mezi náklady na dekompozici a celkové náklady; archivní A115 výslovně doplnil cenu kroku.
+S029,p7 permutační Θ(n),P12,přijato,p12-all-subsets-linear,"Z dolní meze Ω(n·2ⁿ) plyne, že O(2ⁿ) neplatí; archiv A116 je jiná formulace."
+S029,p7 optimální podmnožina,P12,nejasné,p12-subset-upper-no-step,Všechny podmnožiny bez ceny; skutečný snímek S015 B2.
+S029,"p8 libovolné podmnožiny, musí všechny",P12,přijato,p12-all-subsets-lower,Archivní A118 příbuzná parafráze.
+S029,p8 horní mez s konstantní kompozicí,P12,přijato,p12-all-subsets-upper,Archivní A119 je explicitněji zadaná cena práce.
+S029,p8 DP a NP nějaké,P12,neúplné,,Část kvalifikátoru opomenuta.
+S029,p8 DP exaktní,P12,přijato,p12-exact-dp,"Obecná teorie, příbuzný A121."
+S029,p8 přímé vyhodnocení regulace tlaku,P8,stejný-cíl,E31,Stejná sada možností.
+S029,p8 DP někdy pseudopolynomiální,P12,přijato,p12-sometimes-pseudopolynomial,"Teorie, příbuzný A122."
+S029,p9 podmnožina podproblémů,P12,nejasné,,Bez počtu. Stejné jako S007.
+S029,"p9 klíče (p,q), bez ceny",P12,přijato-sebekontrola,p12-vertex-edge-no-cost,S006/S023.
+S029,"p9 první m uzly, Ω(n)",P12,ověřeno-online,online-dp-vertices-prefix-omega,Čitelný originál 25.1.2016 A2 doplňuje přesné možnosti. Bez jednoznačné horní meze ponecháno bez hodnocení.
+S029,p9 n a log P,P12,přijato,p12-n-log-p,"Viz S012 A2, archiv A126."
+S029,p9–10 prefix hran Θ(log M),P12,přijato,p12-fixed-edge-prefix,"Viz S012 B2, archiv A127."
+S029,p11–14 všech 22 tabu otázek včetně pokračování,P9,mimo-osnovu,,"Hammingovy prahy, četnosti, atributy, aspirace, intenzifikace/diverzifikace, restart, strategie, paměť. Kompilace označuje „už v předmětu nie je“."
+S029,p15 EP reprezentace,P10,stejný-cíl,E20,Automat.
+S029,p15 evoluční strategie,P10,stejný-cíl,E21,Reálný vektor a odchylky.
+S029,p15 teorie stavebních bloků,P10,mimo-osnovu,,Teorie schémat není uvedena v KOP10.
+S029,p15 zpomalit mutací/tlakem,P10,stejný-cíl,E23,Též S005 Q4.
+S029,p15 zpomalit typem selekce,P10,stejný-cíl,E24,Též S031 Q5.
+S029,p15 urychlit konvergenci,P10,stejný-cíl,E25,Též S012 B4.
+S029,p16 divergence u minima,P10,stejný-cíl,E26,Též S015 B4.
+S029,p16 lineární škálování (2 znění),P10,stejný-cíl,E28,"E27 obecnější, totéž přímé řízení koeficienty."
+S029,"p16 adaptace tlaku, zjištění",P10,stejný-cíl,E90,"Diverzita, změna/poměr fitness."
+S029,p16 ruleta ranking/škálování,P10,přijato,p10-roulette-rank-scaling,S014 D4 a S027 Q5.
+S029,p16 přímý experiment regulace tlaku,P8,stejný-cíl,E31,Opakování p8.
+S029,p16 rozsah řízení tlaku,P10,stejný-cíl,E32,Selekce turnajem a ruletou.
+S029,p17 volba tlaku,P10,stejný-cíl,E33,"Obtížnost, divergence, mutace."
+S029,p17–18 fmGA (8 otázek),P10,mimo-osnovu,,"Operátory, dvě evaluace, stavební blok, vnější cyklus, referenční jedinec; detail historické metody."
+S029,p17 40% mutace,P10,nejasné,,Parametr sám nestačí; historický klíč nepoužívat.
+S029,p19 relaxace (15 voleb),P9,stejný-cíl,E43,"Úplný soubor, korekce z aktuální přednášky."
+S029,p19 ověření teorie teploty,P8,stejný-cíl,E44,Též S067 Q6.
+S029,p20 automatická teplota,P8,stejný-cíl,E45,Úplný soubor voleb.
+S029,p20 nízká počáteční teplota,P9,stejný-cíl,E46,Tendence uváznutí.
+S029,p20 výběr souseda,P9,stejný-cíl,E47,První zlepšení nebo přijatelné zhoršení dle nabídek.
+S029,p20 krátké ekvilibrium,P9,nejasné,E49/E51,Absolutní tvrzení o jistém uváznutí.
+S029,p20 izolované možnosti „algoritmus ...“,P10,neúplné,,Fragment bez otázky/kompletních voleb.
+S029,p20 zvýšení equilibrium,P9,stejný-cíl,E49,Vztah koeficientu a doby ochlazování.
+S029,p20 velmi nízký koeficient,P9,nejasné,E51,Příliš absolutní kauzalita v původním znění.
+S029,p21 rychlejší ochlazování,P9,stejný-cíl,E51,Větší riziko uváznutí.
+S029,p21 iterativní síla,P8,stejný-cíl,E52,Opakované výpočty a různé počáteční stavy.
+S029,p21 parametry SA,P9,stejný-cíl,E53,Obecná teorie.
+S029,p21 počáteční teplota,P9,stejný-cíl,E54,Obecná teorie.
+S029,p21 koncová teplota,P9,stejný-cíl,E55,Obecná teorie.
+S029,p21 praktické nasazení,P8,stejný-cíl,E56,Black-box.
+S029,p22 3 verze plánovacího algoritmu,P8,stejný-cíl,E57/E58,Rozdíly rozpočtu/opakování již pokryty dvěma kartami; historická varianta 2026-01-29 S037.
+S029,p23 Las Vegas doba běhu,P8,stejný-cíl,E59,Experiment ke složitosti.
+S029,p23 Monte Carlo relativní kvalita,P8,stejný-cíl,E60,Experiment kvality.
+S029,p23 citlivost na charakteristiku,P8,stejný-cíl,E61,"Generování, kontrola metrik, opakování."
+S029,p23 praktické nasazení neznámé obtížnosti,P8,stejný-cíl,E62,Reprezentativní instance.
+S029,p23–24 rozptyl deterministického algoritmu,P8,stejný-cíl,E63,Rozdělení a další metriky.
+S029,p24 nezávislost parametru,P8,stejný-cíl,E64,Korelace není důkaz nezávislosti.
+S029,p24 chaotická závislost jednoho běhu,P8,přijato,p8-chaotic-one-run,S016 C5 a S019 A5.
+S029,"p25 půlení grafu, 7 výroků",P12,nejasné,p12-half-linear-graph,Původní 4 výroky S017/S025; kompilace má sporné dodatečné výroky.
+S029,p25 dvě instance velikosti n−1,P12,přijato,p12-minus-one,Výslovně konstantní cena; archivní A129 příbuzná parafráze.
+S029,"p25 graf a M, půlení",P12,přijato,p12-halves-bit-size,S016 C2 a A130 v archivu.
+S029,p25 globální metody (exaktnost/druhy),P12,přijato,p12-global-classes,Čistá a přesná dekompozice.
+S029,p25–26 globální metody a stavový prostor,P12,nejasné,,Absolutní výroky o prostoru a NP-těžkosti; nepovažovat za stejnou sadu voleb.
+S029,p26 čistá dekompozice,P12,přijato,p12-pure-guarantees,Exaktní řešení nebo neexistence při korektní kompozici.
+S029,"p26–28 №1,12,21,29",P9/P8,stejný-cíl,A71,Diagnostika lokálních extrémů; shodný výsledek restartů není důkaz optima.
+S029,p26 №3 a p28 №31,P10,stejný-cíl,E83,Zmenšení turnaje/intenzifikace.
+S029,p26 №4 a p30 №48,P9,stejný-cíl,A87,"Pravidelné k-okolí, bez univerzálního tvrzení pro libovolné okolí."
+S029,p26–27 №6,P10,stejný-cíl,E68,"Vysoký tlak, degenerace."
+S029,p27 №7,P10,stejný-cíl,E69,"Mutace, divergence."
+S029,"p27 №8,9,13,15,16 a p28–29 №25,26,32,35,37",P10,stejný-cíl,E71/E73/E81/E83,"Směr explorace/exploatace, stejné znalosti v jasnějších variantách."
+S029,p27 №14,P9,stejný-cíl,E46/E51,"Vliv teploty, přesnější varianty."
+S029,p27 №17,P4,zápočet,A72,"Velikost okolí při lokálních minimech, přesah s aktivním zápočtem."
+S029,p28 №23,P6,zápočet,E79,Lineární programování.
+S029,p28 №24,P10,stejný-cíl,E80,Velikost populace a diverzita.
+S029,"p28–29 №33,41,42,44",P4,zápočet,,Strategie prohledávání a hladové metody.
+S029,p29 №43,P9,mimo-osnovu,,Tabu strategie.
+S029,p29 №45,P10,přijato,p10-scaling-pressure-direction,Směr změny selekčního tlaku při škálování.
+S029,p30 №47,P8,nejasné,A71,Stejný výsledek restartu neprokazuje správné fungování.
+S029,p30 №49,P10,stejný-cíl,E83,"Opačný směr změny velikosti turnaje, stejná znalost."
+S029,p30 №50,P9,nejasné,E55,Vysoká koncová teplota omezuje prohledávání; nezaručuje konkrétní lokální optimum.
+S029,p30 №52,P4,zápočet,A153,"Kernighan–Lin, dřívější rozsah."
+S029,p30 №54,P10,přijato,p10-scaling-ratio,Samokontrola: pevná populace a kladné monotónní škálování vs různé populace.
+S029,p30 №56,P9,mimo-osnovu,,"Tabu, Hammingova vzdálenost."
+S029,p30–31 №57,P8,nejasné,E61,Nespecifikovaná teorie; ověření v úplných E44/E61.
+S029,p31 №58,P10,stejný-cíl,E20,EP automat.
+S029,"p31 №60,62",P10,stejný-cíl,E29/E28,Přímé parametry selekčního tlaku.
+S029,p31 №61,P8,stejný-cíl,E45,"Počáteční teplota, velikost/hloubka/opakování."
+S029,p31 №64,P12,nejasné,,Bez ceny položky nelze určit časový řád.
+S029,p31 №66,P10,stejný-cíl,E91,"Genetické programování, strom výrazu."
+S029,p31 №72,P9,mimo-osnovu,,Aspirační kritéria tabu.
+S029,p32 №73,P10,stejný-cíl,E90,Signály adaptace tlaku.
+S029,p32 №74,P10,mimo-osnovu,,Bayesovská optimalizace.
+S029,p32 №78,P10,přijato,p10-inversion,"Inverze, viz S012 A4 a S065 Q4."
+S029,p32 №79,P9,mimo-příklady,E86,"Konkrétní průběh SA, nejednoznačná příčina."
+S029,p32 №80,P4,zápočet,E30,Velikost CSP prostorů.
+S029,p33 fmGA reprezentace,P10,mimo-osnovu,,Stejný historický typ jako S005 Q1.
+S029,p33 podmnožiny hran,P12,přijato,p12-edge-power-set,Původní S005 A2.
+S029,p33 Hammingovo tabu,P9,mimo-osnovu,,Stejné historické jádro S005 A3.
+S029,p33 diverzifikace GA,P10,stejný-cíl,E23,"Tlak/mutace, stejný cíl S005 A4."
+S029,p33 automatická počáteční teplota,P8,stejný-cíl,E45,"Změť voleb více verzí, zachovány ověřené původní E45."
+S029,"p33–34 (p,q) bez ceny",P12,přijato-sebekontrola,p12-vertex-edge-no-cost,Stejné jako S006 a S023.
+S029,p34 Hammingovo tabu,P9,mimo-osnovu,,Stejné jako S007 B2.
+S029,p34 ověření teorie GA,P8,nejasné,E61,Příliš obecná otázka E89 / №57.
+S029,p34 Bayes model,P10,mimo-osnovu,,Historická reprezentace.
+S029,p34 prefix uzlů a K,P12,nejasné,p12-first-vertices-with-k,Původní S004 A2.
+S029,p34 tabu cesta,P9,mimo-osnovu,,"Prahová vzdálenost, S004 A3."
+S029,p34–35 urychlení konvergence,P10,přijato,p10-speed-up-mutation-divergence,Přidaný odlišný výrok proti divergenci; zdrojová varianta S004 A4 má tři volby.
+S029,p35 tabu bitové četnosti,P9,mimo-osnovu,,Stejný historický typ S002 B3.
+S029,p35 (1+1) GA,P10,stejný-cíl,E88,První zlepšení.
+S029,p35 EP reprezentace,P10,stejný-cíl,E20,Automat.
+S029,p35 turnajová selekce tlak,P10,stejný-cíl,E29,Velikost turnaje.
+S029,p35 podgraf log₂ n vrcholů,P12,přijato-sebekontrola,p12-subgraph-log,"S014 D2; kvazipolynomiální počet kandidátů, ne automaticky navštívené."
+S029,p35–36 vyhodnocení aplikace GA,P8,přijato,p8-ga-selection-pressure-eval,Viz S039 Q5 a S014 D5.
+S029,"p36 globální metody, alternativní výroky",P12,nejasné,p12-global-classes,"Odlišné kvantifikátory a částečný časový vztah, obecná teorie pokryta."
+S029,"p36 Testy 2016, n−1 bez ceny",P12,nejasné,p12-minus-one,"S011 Q2, plnější p25."
+S029,"p36 Testy 2016, konstantní cena – fragment",P12,neúplné,,S009 A2 přesný chybějící výrok neznámý.
+S030,"24.1.2021, otevřená",P10,mimo-příklady,,"Minimální sčítací procedura, návrh simulované evoluce."
+S031,11.1.2022 Q2,P10,mimo-osnovu,,Teorie stavebních bloků.
+S031,Q3,P12,přijato-sebekontrola,p12-vertex-edge-n-work,"O(n) není Θ(n), Moodle přijal problematickou dolní mez."
+S031,Q4,P9,mimo-osnovu,,"Tabu, dlouhodobá paměť."
+S031,Q5,P10,stejný-cíl,E24,Zpomalení konvergence.
+S031,Q6,P8,stejný-cíl,E31,"Přímé cyklické nastavení selekčního tlaku, Moodle."
+S031,Q7,P9,mimo-příklady,,"Minimální routování, SA."
+S032,20.1.2026 Q2,P10,mimo-osnovu,,"Starý akademický rok, Bayesovská optimalizace."
+S032,Q3,P9,stejný-cíl,E14,Silně souvislý stavový prostor.
+S032,Q4,P10,stejný-cíl,E87,Turnajová selekce; Nevím není klíč.
+S032,Q5,P8,stejný-cíl,E61,Citlivost algoritmu; chybný studentský výrok není klíč.
+S032,Q6,P9,mimo-příklady,,"Multikomoditní tok ve stromu, konkrétní návrh SA."
+S033,29.1.2026 p1 obrázky 1–5,P4/P8–P10,vložený-dublikát,S034–S038,"Tatáž pětice obrázků, viz jednotlivé zdroje, není druhá zkouška."
+S034,29.1.2026 Q2,P9,stejný-cíl,E43,Čtyři relaxační výroky.
+S035,29.1.2026 Q3,P4,zápočet,E1,"Diskrétní rozmístění, konstrukční prohledávací prostor."
+S036,29.1.2026 Q4,P10,nejasné,,"40% mutace, historický klíč neplatí obecně."
+S037,29.1.2026 Q5,P8,stejný-cíl,E57/E58,"Čas přes noc, opakování a nejlepší ze tří."
+S038,29.1.2026 Q6,P10,mimo-příklady,,"Maxima disjunktních cest, návrh simulované evoluce."
+S039,10.1.2025 Q2,P10,stejný-cíl,E20,EP automat.
+S039,Q3,P4,zápočet,,"Konkrétní obdélníkové pokrytí, velikost prostoru a okolí."
+S039,Q4,P10,stejný-cíl,E90,"Adaptace tlaku, zdatnost/diverzita."
+S039,Q5,P8,přijato,p8-ga-selection-pressure-eval,"Historický Moodle klíč 1/2/4, shodná úloha S014 D5."
+S039,Q6,P9,mimo-příklady,,"Diskrétní rozmístění v rovině, SA."
+S040,10.1.2025 p2,P4/P8–P10,vložený-dublikát,S039,"Stejný obrázek, datum dle Wiki."
+S040,p4 Q2,P10,mimo-osnovu,,fmGA vyhodnocení referenčním jedincem.
+S040,p4 Q3,P4,zápočet,E30,CSP kardinalita prostoru stavů a prohledávání.
+S040,p4 Q4,P10,stejný-cíl,E28,"Konstanty škálování, adaptace (též E27)."
+S040,p4 Q5,P8,stejný-cíl,E59,"Las Vegas, růst doby běhu."
+S040,p4 Q6,P10,mimo-příklady,,"Transformace stromu, výslovně evoluce, nikoli P12."
+S041,16.1.2025 Q2,P10,mimo-osnovu,,Bayesovský model.
+S041,Q3,P4,zápočet,,"TSP, konkrétní velikost stavového prostoru a okolí."
+S041,Q4,P10,stejný-cíl,E26,Divergence poblíž optima.
+S041,Q5,P8,stejný-cíl,E59,Experiment Las Vegas.
+S041,Q6,P9,mimo-příklady,,"Minimální sčítací procedura, SA."
+S042,21.1.2025 Q2/Q6,P9/P10,vložený-dublikát,S043/S044,Relaxace a konkrétní příklad evoluce na samostatných snímcích.
+S042,Q3,P4,zápočet,,"Konkrétní obdélníkové pokrytí, prostor/okolí."
+S042,Q4,P10,nejasné,,"40% mutace, historický klíč bez obecné záruky."
+S042,Q5,P8,stejný-cíl,E63,Rozptyl mezi instancemi; dvě volby ze stejné rodiny.
+S043,21.1.2025 Q2,P9,stejný-cíl,E43,"Relaxace, podmnožina výroků."
+S044,21.1.2025 Q6,P10,mimo-příklady,,"Kvadratické přiřazení, návrh simulované evoluce; stejný snímek S042 p1 i4."
+S045,10.2.2025 Q2,P9,stejný-cíl,E43,"Relaxace, čtyři výroky, Moodle."
+S045,Q3,P4,zápočet,E1,Konstrukční prostor diskrétního rozmístění.
+S045,Q4,P10,stejný-cíl,E26,Divergence poblíž optima.
+S045,Q5,P8,stejný-cíl,E56,Black-box praktické nasazení SA.
+S045,Q6,P10,mimo-příklady,,"Celočíselné multikomoditní toky ve stromu, návrh simulované evoluce."
+S046,14.2.2025 Q2,P9,stejný-cíl,E43,Relaxace.
+S046,Q3,P4,zápočet,,"Konkrétní obdélníkové pokrytí, velikost prostoru a okolí."
+S046,Q4,P10,nejasné,,40% mutace.
+S046,Q5,P8,stejný-cíl,E60,MC relativní kvalita.
+S046,Q6,P10,mimo-příklady,,"Minimální regulární výraz, návrh evoluce."
+S047,13.2.2024 Q2,P9,stejný-cíl,E43,Čtyři výroky o relaxaci; dostupný zmenšený obraz čitelný.
+S047,Q3,P9,stejný-cíl,E14,"Silná souvislost, v náhledu Moodle všechny výroky čitelné."
+S047,Q4,P10,stejný-cíl,E15,"Univerzální stochastický výběr, ranking/škálování; skutečný klíč lze ověřit červeným křížkem."
+S047,Q5,P8,stejný-cíl,E45,Experimentální hodnocení teploty; náhled dostatečný.
+S047,Q6,P10,mimo-příklady,,"Minimální gramatika, evoluce. Odkazovaný originální PDF není samostatně dodán, oba vložené náhledy stejný obsah. Původní PDF odkázaný v online indexu byl obnoven: jiná varianta, Q6 minimální šířka pásma pro SA; také mimo příklady."
+S048,9.2.2024 Q2,P10,stejný-cíl,E12,"Ranking, Moodle potvrzuje změnu tlaku oběma směry."
+S048,Q3,P9,stejný-cíl,E14,Silná souvislost.
+S048,Q4,P9,stejný-cíl,E53,Parametry simulovaného ochlazování.
+S048,Q5,P8,stejný-cíl,E57,Experiment s plánovači.
+S048,Q6,P9,mimo-příklady,,Konkrétní stavový prostor/přesuny pro SA.
+S049,10.2.2015 Q1,P10,mimo-osnovu,,"Jediná otázka, fmGA reprezentace."
+S050,24.1.2024 Q2,P10,mimo-osnovu,,fmGA operátory.
+S050,Q3,P4,zápočet,E30,Kardinalita CSP stavů/prohledávací prostor.
+S050,Q4,P10,stejný-cíl,E29,Velikost turnaje.
+S050,Q5,P8,stejný-cíl,E63,Rozptyl kroků deterministického algoritmu.
+S050,Q6,P10,mimo-příklady,,"Minimální gramatika, návrh evoluce."
+S051,Varianta 1 Q2,P9,stejný-cíl,E43,Relaxace.
+S051,Q3,P4,zápočet,E30,CSP stavový prostor.
+S051,Q4,P10,stejný-cíl,E33,Volba tlaku.
+S051,Q5,P8,stejný-cíl,E31,Přímé vyhodnocení adaptace tlaku.
+S051,Q6,P10,mimo-příklady,,"Maximum disjunktních cest, simulovaná evoluce."
+S052,19.12.2022 Q2,P9,stejný-cíl,E43,Relaxace.
+S052,Q3,P4,zápočet,E1,"Konkrétní diskrétní rozmístění, výměny."
+S052,Q4,P10,stejný-cíl,E24,Zpomalení konvergence.
+S052,Q5,P8,stejný-cíl,E60,MC relativní kvalita.
+S052,Q6,P9,mimo-příklady,,"Minimální rozhodovací strom, návrh SA."
+S053,19.1.2023 Q2,P9,stejný-cíl,E43,Relaxace.
+S053,Q3,P4,zápočet,E1,"Diskrétní rozmístění, výměny."
+S053,Q4,P10,stejný-cíl,E88,(1+1) evoluce.
+S053,Q5,P8,stejný-cíl,E45,Experiment počáteční teploty.
+S053,Q6,P9,mimo-příklady,,Konkrétní úloha SA.
+S053,"p4, doplňující obraz",P4,zápočet,,"Obdélníkové pokrytí, stavový prostor, okolí."
+S054,24.1.2023 Q2,P10,mimo-osnovu,,fmGA operátory.
+S054,Q3,P4,zápočet,E1,"Diskrétní rozmístění, výměny."
+S054,Q4,P10,stejný-cíl,E28,Lineární škálování.
+S054,Q5,P8,stejný-cíl,E61,"Citlivost na charakteristiku; obraz má malá písmena, kmen je viditelný."
+S054,Q6,P10,mimo-příklady,,"Minimální délka pásu, návrh evoluce."
+S055,27.1.2023 Q2,P9,stejný-cíl,E43,Relaxace.
+S055,Q3,P4,zápočet,E30,CSP kardinalita.
+S055,Q4,P9,stejný-cíl,E55,"Koncová teplota, varianta tří výroků."
+S055,Q5,P8,stejný-cíl,E31,Experimentální ověření regulace tlaku.
+S055,Q6,P10,mimo-příklady,,"Minimální regulární výraz, simulovaná evoluce."
+S056,1.2.2023 první/druhá úloha,P10/P8,stejný-cíl,E24/E56,Zpomalení konvergence / praktické nasazení.
+S056,otevřená,P9,mimo-příklady,,"Nejkratší pojezd jeřábu, SA."
+S057,1.2.2023 první,P10,mimo-osnovu,,fmGA stavební blok.
+S057,druhá,P4,zápočet,E1,"Konstrukční prohledávání, diskrétní rozmístění."
+S058,2.2.2023,P10,stejný-cíl,E21,"Evoluční strategie, vektor reálných čísel a odchylek."
+S059,2.2.2023,P4,zápočet,,"Konkrétní obdélníkové pokrytí, prostor a okolí."
+S060,2.2.2023,P10,stejný-cíl,E88,"(1+1) = první zlepšení, shodný Moodle klíč."
+S061,2.2.2023,P8,stejný-cíl,E45,"Počáteční teplota, jasné varianty metrik; převzetí jiného algoritmu není náhrada ověření."
+S062,2.2.2023,P10,mimo-příklady,,"Minimální gramatika, konkrétní evoluce."
+S063,3.2.2023 Q2,P10,mimo-osnovu,,Vnější cyklus fmGA.
+S063,Q3,P4,zápočet,E30,CSP kardinalita.
+S063,Q4,P10,stejný-cíl,E13,GA krajina a hloubka lokálních minim.
+S063,Q5,P8,stejný-cíl,E45,"Počáteční teplota, metriky a opakování."
+S064,3.2.2023 otevřená,P10,mimo-příklady,,"Minimální Booleova formule, návrh evoluce."
+S065,10.2.2023 p3–4 Q2,P10,mimo-osnovu,,Bayesovská tvorba nové generace.
+S065,p3–4 Q3,P4,zápočet,E30,CSP kardinalita prostoru stavů a prohledávání.
+S065,p3–4 Q4,P10,stejný-cíl,E23,Zpomalení konvergence.
+S065,p3–4 Q5,P8,stejný-cíl,E57,Srovnávání randomizovaných plánovačů.
+S065,p3–4 Q6,P10,mimo-příklady,,"Minimální routování, návrh evoluce."
+S065,p5 Q2,P9,stejný-cíl,E43,"Relaxace, dvě chybné studentské volby nejsou správný klíč."
+S065,p5 Q3,P4,zápočet,E1,"Diskrétní rozmístění, párové záměny."
+S065,p5 Q4,P10,přijato,p10-inversion,Potlačení zkreslení jednobodového křížení.
+S065,p5 Q5,P8,stejný-cíl,E63,"Rozptyl kroků, Moodle 2/3/4."
+S065,p5 Q6,P9,mimo-příklady,,"Kvadratické přiřazení, návrh SA."
+S066,6.1.2022 Q2,P10,stejný-cíl,E21,Evoluční strategie.
+S066,Q3,P12,přijato-sebekontrola,p12-vertex-edge-constant,"Všechny odpovědi Nevím; cena kroku konstantní, ale hustota grafu/počet klíčů neudán."
+S066,Q4,P9,mimo-osnovu,,"Tabu, Hammingův práh."
+S067,6.1.2022 Q5,P10,stejný-cíl,E28,Přímé konstanty lineárního škálování.
+S067,Q6,P8,stejný-cíl,E44,Experimentální ověření teorie teploty.
+S067,Q7,P9,mimo-příklady,,"Multikomoditní tok ve stromu, SA."
+S068,6.1.2022 Q2,P9,stejný-cíl,E43,Relaxace.
+S068,Q3,P12,přijato,p12-arbitrary-edge-deletion,"Libovolné m−1 hrany, výslovně každá podinstance; neplést s prvním prefixem."
+S068,Q4,P9,mimo-osnovu,,"Tabu, aspirace."
+S068,Q5,P10,stejný-cíl,E90,Adaptace selekčního tlaku.
+S068,Q6,P8,stejný-cíl,E44,Experimentální ověření teorie teploty.
+S068,Q7,P9,mimo-osnovu,,Konkrétní úloha tabu search.
+S069,Q2,P9,stejný-cíl,E43,Relaxace.
+S069,Q3,P12,přijato,p12-binary-log,"Logaritmická k-tice, plný Moodle snímek."
+S069,Q4,P9,mimo-osnovu,,"Tabu, paměť bitů a aspirace."
+S069,Q5,P10,stejný-cíl,E28,Přímé parametry škálování.
+S069,Q6,P8,stejný-cíl,E59,Experiment Las Vegas.
+S069,Q7,P9,mimo-příklady,,Konkrétní SA.

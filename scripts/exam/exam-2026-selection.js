@@ -407,6 +407,11 @@
             entry.note + "\n\n" +
             "**Historická otázka " + entry.ref + " · ověřený rozsah:** " + pageReference(entry) +
             ". Nejde o oficiální klíč zkoušky 2026.";
+        var corroborating = global.kopWikiExamSets && global.kopWikiExamSets.evidence[entry.ref];
+        if (corroborating && corroborating.length) {
+            q.note += "\n\n**Podobné historické varianty z dodaných zdrojů:** " + corroborating.slice(0, 3).join("; ") +
+                (corroborating.length > 3 ? "; další v auditu" : "") + ". [Úplný přehled zdrojů](https://github.com/coldquite/ani-kop-tester/blob/master/docs/wiki-exam-audit-2026-12-25.md).";
+        }
         sets["exam-lecture-" + entry.lecture].push(q);
         return q;
     });

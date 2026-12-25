@@ -45,10 +45,11 @@
     <script type="text/javascript" src="scripts/reported-questions-2026-11.js"></script>
     <script type="text/javascript" src="scripts/image-paths.js"></script>
     <script type="text/javascript" src="scripts/question-sets.js"></script>
-    <script src="scripts/exam/exam-2026-selection.js?v=exam-2026-p1"></script>
-    <script src="scripts/study-banks.js?v=exam-2026-p1"></script>
-    <link rel="stylesheet" href="style/study-picker.css?v=exam-2026-p1" />
-    <script type="text/javascript" src="scripts/app.js?v=study-modes"></script>
+    <script src="scripts/exam/wiki-exam-2026.js?v=wiki-exam-2026-2"></script>
+    <script src="scripts/exam/exam-2026-selection.js?v=wiki-exam-2026-2"></script>
+    <script src="scripts/study-banks.js?v=wiki-exam-2026-2"></script>
+    <link rel="stylesheet" href="style/study-picker.css?v=wiki-exam-2026-2" />
+    <script type="text/javascript" src="scripts/app.js?v=wiki-exam-2026-2"></script>
 
     <link rel="stylesheet" href="style/main.css" />
   </head>
@@ -81,8 +82,13 @@
       class="max-w-4xl mx-auto px-4 py-4"
       ng-controller="QuestionsController"
     >
+      <section ng-show="completed" class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm mb-6" aria-live="polite">
+        <h1 class="text-xl font-semibold text-slate-900">Hotovo</h1>
+        <p class="mt-2 text-slate-600">Všechny otázky této série jste prošli.</p>
+        <button type="button" ng-click="restart()" class="mt-4 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold">Nová série</button>
+      </section>
       <!-- Question Card -->
-      <article
+      <article ng-hide="completed"
         class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden mb-6"
       >
         <header class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
@@ -105,6 +111,7 @@
             <a style="display:none" ng-href="{{questionImageGithub || questionImage}}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">Obrázek nelze načíst · otevřít originál na GitHubu</a>
           </div>
 
+          <p ng-if="questionInstruction" class="text-sm text-slate-600 mb-4">{{questionInstruction}}</p>
           <form action="" role="form">
             <fieldset class="space-y-3">
               <div
@@ -205,7 +212,8 @@
                 </div>
               </div>
 
-              <nav
+              <button ng-if="selfCheckOnly" type="button" ng-click="nextSelfCheck()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl">Další otázka</button>
+              <nav ng-if="!selfCheckOnly"
                 class="flex gap-3"
                 role="group"
                 aria-label="Hodnocení odpovědi"
@@ -241,7 +249,7 @@
       </article>
 
       <!-- Action Buttons -->
-      <nav
+      <nav ng-hide="completed"
         class="flex flex-wrap gap-3 mb-6"
         role="group"
         aria-label="Ovládání testu"
@@ -311,6 +319,10 @@
             >
               {{ totalOK }}
             </span>
+          </div>
+          <div ng-if="totalReviewed" class="flex items-center gap-2">
+            <span class="text-slate-600">Sebekontrola:</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 font-semibold rounded-lg">{{totalReviewed}}</span>
           </div>
           <div class="flex items-center gap-2">
             <span class="text-slate-600">Zbývá otázek:</span>
@@ -382,7 +394,7 @@
       </footer>
     </main>
 
-    <script src="scripts/study-picker.js?v=exam-2026-p1"></script>
+    <script src="scripts/study-picker.js?v=wiki-exam-2026-2"></script>
     <script>
       if (window.kopStudy.route.questions.length) {
         window.onbeforeunload = function () { return "Přerušit test?"; };

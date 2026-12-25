@@ -76,7 +76,7 @@
         r.group.sets.forEach(function (s) {
             var n = bank.read(s.id).length;
             var parent = sets;
-            if (/^(?:(?:ai|exam)-)?lecture-/.test(s.id)) {
+            if (/^(?:(?:ai|exam|wiki)-)?lecture-/.test(s.id)) {
                 if (!lectureGroup) {
                     lectureGroup = document.createElement("optgroup");
                     lectureGroup.label = "Jednotlivé přednášky";

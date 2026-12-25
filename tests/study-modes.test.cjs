@@ -11,7 +11,7 @@ const run = file => vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8
 ['scripts/questions.js', 'scripts/exam/exam-questions-converted.js',
  ...Array.from({length:6}, (_, i) => 'scripts/ai-generated/lecture-0' + (i + 1) + '.js'),
  'scripts/pdf-prep-questions.js', 'scripts/reported-questions-2026-11.js',
- 'scripts/image-paths.js', 'scripts/question-sets.js', 'scripts/exam/exam-2026-selection.js', 'scripts/study-banks.js'].forEach(run);
+ 'scripts/image-paths.js', 'scripts/question-sets.js', 'scripts/exam/wiki-exam-2026.js', 'scripts/exam/exam-2026-selection.js', 'scripts/study-banks.js'].forEach(run);
 const {resolve, banks, sourceCount, url} = ctx.kopStudy;
 const primary = banks.zapocet.groups;
 const outside = banks.zapocet.outside.sets.map(s => s.id);
@@ -45,7 +45,7 @@ for (const id of credit) {
   for (const page of ['index.html','overview.html']) {
     const p = new URL(url(page, r.mode, r.id), 'https://example.test/').searchParams;
     assert.equal(resolve(p.get('mode'),p.get('set')).id, id);
-    assert.equal(p.get('v'),'exam-2026-p1');
+    assert.equal(p.get('v'),'wiki-exam-2026-2');
   }
 }
 assert.equal(resolve(null, 'assessment').id, 'midterm');
@@ -56,7 +56,7 @@ assert.equal(resolve(null, null).questions.length, 98);
 assert.equal(resolve(null, 'broken').id, 'midterm'); // historical default
 assert.equal(resolve('zapocet', 'lecture-11').questions.length, 0);
 const examGroup = banks.zkouska.groups;
-assert.equal(examGroup.length, 1);
+assert.equal(examGroup.length, 2);
 const ex = resolve('zkouska', null).questions;
 assert.equal(ex.length, 57);
 assert.equal(sourceCount(banks.zkouska, examGroup[0]), 57);
@@ -86,12 +86,54 @@ for (const value of ['assessment','exam','lecture-11','unknown',null]) {
   assert.equal(r.id,'exam-all-2026');
   assert.equal(r.questions.length,57);
   assert.equal(r.outsideScope,false);
-  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-all-2026&v=exam-2026-p1');
+  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-all-2026&v=wiki-exam-2026-2');
 }
 assert.equal(resolve('zapocet','exam-lecture-7').id,'midterm');
 assert.equal(resolve('zkouska','exam-lecture-11').questions.length,0);
 assert.equal(readExam('midterm').length,0);
+const wikiSet=resolve('zkouska','wiki-all-2026').questions;
+const wiki=ctx.kopWikiExamSets;
+assert.equal(wikiSet.length,wiki.entries.length);
+assert.equal(wikiSet.length,52);
+assert.equal(wikiSet.filter(q=>q.selfCheckOnly).length,33);
+assert.equal(wikiSet.filter(q=>q.sourceKind==='credit').length,1);
+assert.equal(sourceCount(banks.zkouska,examGroup[1]),wikiSet.length);
+assert.equal(new Set(wikiSet.map(q=>q.id)).size,wikiSet.length);
+const sig = q => JSON.stringify([q.question,q.answers||null]);
+const examSignatures=new Set(ex.map(sig));
+let wikiSignatures=new Set();
+const byP = [7,8,9,10,11,12].map(i=>resolve('zkouska','wiki-lecture-'+i).questions.length);
+assert.equal(byP.reduce((a,b)=>a+b,0),wikiSet.length);
+assert.deepEqual(byP,[1,2,5,9,0,35]);
+for (const q of wikiSet) {
+  assert.ok(!activeSignatures.has(sig(q)),'overlap with credit '+q.id);
+  assert.ok(!examSignatures.has(sig(q)),'overlap with upstream exam '+q.id);
+  assert.ok(!wikiSignatures.has(sig(q)),'repeated Wiki question '+q.id);
+  wikiSignatures.add(sig(q));
+  assert.ok(q.examLecture>=7 && q.examLecture<=12 && q.wikiSources.length);
+  assert.ok(!q.aiNote && !q.image && !q.answerImage);
+  assert.ok(q.note.includes('Rozsah 2026') && q.note.includes('Původ, audit a licence'));
+  if(q.selfCheckOnly) {assert.ok(q.answer); assert.ok(!q.correct && !q.answers);}
+  else {assert.ok(q.correct && q.answers); assert.deepEqual(Object.keys(q.correct),Object.keys(q.answers)); for(const v of Object.values(q.correct)) assert.ok(v===0||v===1);}
+}
+assert.ok(wikiSet.some(q=>q.selfCheckOnly));
+assert.ok(wikiSet.some(q=>q.correct && Object.values(q.correct).every(v=>v===0)));
+for(const group of examGroup) for(const set of group.sets){
+  const resolved=resolve('zkouska',set.id); assert.equal(resolved.id,set.id);
+  assert.equal(resolve('zapocet',set.id).id,'midterm');
+  for(const page of ['index.html','overview.html']){const q=new URL(url(page,'zkouska',set.id),'https://example.test/').searchParams;assert.equal(resolve(q.get('mode'),q.get('set')).id,set.id);}
+}
+assert.equal(wiki.getQuestions('exam-all-2026').length,0);
+assert.equal(wiki.getQuestions('midterm').length,0);
+const sourceRows=fs.readFileSync(path.join(root,'docs/wiki-exam-source-audit-2026-12-25.csv'),'utf8').trim().split(/\r?\n/).slice(1);
+assert.equal(sourceRows.length,86);
+assert.equal(new Set(sourceRows.map(r=>r.split(',')[1])).size,68);
+const taskRows=fs.readFileSync(path.join(root,'docs/wiki-exam-task-audit-2026-12-25.csv'),'utf8').trim().split(/\r?\n/).slice(1);
+assert.equal(new Set(taskRows.map(r=>r.split(',')[0])).size,68);
+
 assert.equal(ex.filter(q=>!!q.answer).length,8);
+const onlineRows=fs.readFileSync(path.join(root,'docs/wiki-online-source-audit-2026-12-25.csv'),'utf8').trim().split(/\r?\n/).slice(1);
+assert.equal(onlineRows.length,120);
 const auditLines=fs.readFileSync(path.join(root,'docs/exam-scope-audit-2026-12-25.csv'),'utf8').trimEnd().split('\n').slice(1);
 assert.equal(auditLines.length,196);
 const selectedInAudit=auditLines.filter(line=>/^"[^"]+","vybráno(?:-opraveno)?",/.test(line)).map(line=>line.match(/^"([^"]+)"/)[1]);
@@ -102,4 +144,4 @@ for (const file of ['index.html','overview.html']) {
   assert.ok(html.includes('scripts/study-banks.js') && html.includes('scripts/study-picker.js'));
   assert.ok(!html.includes('<optgroup'));
 }
-console.log('PASS: 424 unchanged records, 32 original sets, both routes, legacy aliases, four primary credit sources, separate archive, 57 audited exam questions, no active-bank overlap.');
+console.log(`PASS: 424 unchanged records, 32 original sets, both routes, legacy aliases, four primary credit sources, separate archive, 57 upstream and ${wikiSet.length} additional audited exam questions, no active-bank overlap.`);

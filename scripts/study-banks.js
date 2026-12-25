@@ -45,17 +45,25 @@
                 ].concat(lectures("lecture-", 7, 12))),
             read: legacy.getQuestions
         },
-        // Dedicated examination view. Only the audited historical selection is active here.
+        // Dedicated examination view, with disjoint original tester and supplied Wiki source selections.
         zkouska: {
             groups: [
                 group("exam-historical", "Starší otázky z testeru",
-                    "Starší tester A. Sršně, vybráno podle zkoušky 2026. P9/P10 bez příkladů; P11 zatím bez otázek.",
+                    "Starší tester A. Sršně, vybráno podle rozsahu zkoušky 2026. P9/P10 bez příkladů.",
                     [set("exam-all-2026", "Všechny vybrané otázky · P7–P12")]
                         .concat(Object.keys(global.kopExamSets.titles).map(function (lecture) {
                             return set("exam-lecture-" + lecture, "P" + lecture + " · " + global.kopExamSets.titles[lecture]);
+                        }))),
+                group("exam-fit-wiki", "Doplněné z FIT Wiki",
+                    "Další historické otázky z FIT Wiki a sbírek. Jedna pochází ze starého zápočtu; P11 bez otázek.",
+                    [set("wiki-all-2026", "Všechny vybrané otázky · P7–P12")]
+                        .concat(Object.keys(global.kopExamSets.titles).map(function (lecture) {
+                            return set("wiki-lecture-" + lecture, "P" + lecture + " · " + global.kopExamSets.titles[lecture]);
                         })))
             ],
-            read: global.kopExamSets.getQuestions
+            read: function (id) {
+                return id && id.indexOf("wiki-") === 0 ? global.kopWikiExamSets.getQuestions(id) : global.kopExamSets.getQuestions(id);
+            }
         }
     };
     function resolve(mode, request) {
@@ -84,7 +92,7 @@
         if (mode) query.set("mode", mode);
         if (id) query.set("set", id);
         // Keep navigation on this UI revision even while GitHub Pages/CDN caches older HTML.
-        query.set("v", "exam-2026-p1");
+        query.set("v", "wiki-exam-2026-2");
         return path + "?" + query.toString();
     }
     var p = new URLSearchParams(global.location.search);

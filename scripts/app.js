@@ -123,11 +123,12 @@
 
     paaApp.controller('QuestionsController', ['$scope', function ($scope) {
 
-        var currentQuestionIndex = 0;
         $scope.selection = [];
         $scope.userText = "";
         $scope.totalErrors = 0;
         $scope.totalOK = 0;
+        $scope.totalReviewed = 0;
+        $scope.completed = false;
         var tmpQQ;
 
         var QUESTIONS;
@@ -146,6 +147,8 @@
             $scope.textAnswer = "";
 
             $scope.questionText = questions.question;
+            $scope.questionInstruction = questions.instruction || "";
+            $scope.selfCheckOnly = !!questions.selfCheckOnly;
 
             if (questions.note) {
                 $scope.note = questions.note;
@@ -198,6 +201,7 @@
 
         $scope.solve = function (questions) {
 
+            if ($scope.completed || $scope.ss) return;
             if ($scope.textAnswer) {
                 $scope.ss = true;
                 return;
@@ -228,39 +232,55 @@
 
         };
 
-        (function () {
-            // Both pages resolve the same mode + set; do not fall back across banks.
-            var questionsSource = window.kopStudy.route.questions;
-            QUESTIONS = shuffleArray(questionsSource.slice()); // Clone to avoid modifying original
-            $scope.setQuestions(QUESTIONS.pop());
-        })();
-
-
-        $scope.nextOK = function () {
-            $scope.totalOK++;
-            $scope.next();
-        };
-
-        $scope.nextWrong = function () {
-            QUESTIONS.push(tmpQQ);
-            QUESTIONS = shuffleArray(QUESTIONS);
-
-            $scope.totalErrors++;
-            $scope.next();
-        };
-
-
-        $scope.next = function () {
-            currentQuestionIndex++;
+        function advance() {
             $scope.questionText = "";
             $scope.note = "";
             $scope.aiNote = "";
-
             $scope.ss = false;
             $scope.selection = [];
-            $scope.setQuestions(QUESTIONS.pop());
             $scope.reset();
+            if (!QUESTIONS.length) {
+                $scope.total = 0;
+                $scope.completed = true;
+                tmpQQ = null;
+                window.onbeforeunload = null;
+                return;
+            }
+            $scope.setQuestions(QUESTIONS.pop());
+        }
+
+        $scope.restart = function () {
+            // Both pages resolve the same mode + set; do not fall back across banks.
+            QUESTIONS = shuffleArray(window.kopStudy.route.questions.slice());
+            $scope.totalErrors = $scope.totalOK = $scope.totalReviewed = 0;
+            $scope.completed = false;
+            window.onbeforeunload = function () { return "Přerušit test?"; };
+            advance();
         };
+        $scope.restart();
+
+        $scope.nextOK = function () {
+            if ($scope.completed || !$scope.ss || !$scope.textAnswer || $scope.selfCheckOnly) return;
+            $scope.totalOK++;
+            advance();
+        };
+        $scope.nextWrong = function () {
+            if ($scope.completed || !$scope.ss || !$scope.textAnswer || $scope.selfCheckOnly) return;
+            QUESTIONS.push(tmpQQ);
+            QUESTIONS = shuffleArray(QUESTIONS);
+            $scope.totalErrors++;
+            advance();
+        };
+        $scope.nextSelfCheck = function () {
+            if ($scope.completed || !$scope.ss || !$scope.selfCheckOnly) return;
+            $scope.totalReviewed++;
+            advance();
+        };
+        $scope.next = function () {
+            if ($scope.completed || !$scope.ss || $scope.textAnswer) return;
+            advance();
+        };
+
 
         $scope.isCorrect = function (que) {
             var isSelected = $scope.selection.indexOf(que) > -1;
