@@ -40,12 +40,12 @@ for (const id of credit) {
   assert.equal(r.id, id);
   assert.deepEqual(r.questions, ctx.kopQuestionSets.getQuestions(id));
   assert.equal(resolve(null,id).id, id);
-  assert.equal(resolve('zkouska', id).questions.length, 57);
+  assert.equal(resolve('zkouska', id).questions.length, 109);
   assert.equal(resolve('zkouska', id).id, 'exam-all-2026');
   for (const page of ['index.html','overview.html']) {
     const p = new URL(url(page, r.mode, r.id), 'https://example.test/').searchParams;
     assert.equal(resolve(p.get('mode'),p.get('set')).id, id);
-    assert.equal(p.get('v'),'wiki-exam-2026-2');
+    assert.equal(p.get('v'),'unified-exam-1');
   }
 }
 assert.equal(resolve(null, 'assessment').id, 'midterm');
@@ -56,12 +56,21 @@ assert.equal(resolve(null, null).questions.length, 98);
 assert.equal(resolve(null, 'broken').id, 'midterm'); // historical default
 assert.equal(resolve('zapocet', 'lecture-11').questions.length, 0);
 const examGroup = banks.zkouska.groups;
-assert.equal(examGroup.length, 2);
-const ex = resolve('zkouska', null).questions;
+assert.equal(examGroup.length, 1);
+const merged = resolve('zkouska', null).questions;
+const ex = ctx.kopExamSets.getQuestions('exam-all-2026');
 assert.equal(ex.length, 57);
-assert.equal(sourceCount(banks.zkouska, examGroup[0]), 57);
-assert.equal(new Set(ex.map(q=>q.examSource)).size, 57);
-assert.deepEqual([7,8,9,10,11,12].map(i=>resolve('zkouska','exam-lecture-'+i).questions.length),[4,16,11,24,0,2]);
+assert.equal(merged.length, 109);
+assert.equal(new Set(merged.map(q=>q.id)).size,109);
+assert.equal(sourceCount(banks.zkouska, examGroup[0]),109);
+assert.equal(new Set(ex.map(q=>q.examSource)).size,57);
+assert.deepEqual([7,8,9,10,11,12].map(i=>resolve('zkouska','exam-lecture-'+i).questions.length),[5,18,16,33,0,37]);
+assert.deepEqual(new Set(merged),new Set(examGroup[0].sets.slice(1).flatMap(s=>resolve('zkouska',s.id).questions)));
+for (const set of examGroup[0].sets) {
+  const historical=resolve('zkouska',set.id.replace(/^exam-/, 'wiki-'));
+  assert.equal(historical.id,set.id);
+  assert.deepEqual(historical.questions,resolve('zkouska',set.id).questions);
+}
 const active = new Set(primaryQuestions);
 const activeSignatures = new Set(primaryQuestions.map(q=>JSON.stringify([q.question,q.answers||null])));
 const {entries,sourceRecord,getQuestions:readExam}=ctx.kopExamSets;
@@ -84,25 +93,25 @@ assert.deepEqual(Array.from(entries.filter(x=>x.answer||x.correct), x=>x.ref).so
 for (const value of ['assessment','exam','lecture-11','unknown',null]) {
   const r = resolve('zkouska', value);
   assert.equal(r.id,'exam-all-2026');
-  assert.equal(r.questions.length,57);
+  assert.equal(r.questions.length,109);
   assert.equal(r.outsideScope,false);
-  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-all-2026&v=wiki-exam-2026-2');
+  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-all-2026&v=unified-exam-1');
 }
 assert.equal(resolve('zapocet','exam-lecture-7').id,'midterm');
 assert.equal(resolve('zkouska','exam-lecture-11').questions.length,0);
 assert.equal(readExam('midterm').length,0);
-const wikiSet=resolve('zkouska','wiki-all-2026').questions;
+const wikiSet=ctx.kopWikiExamSets.getQuestions('wiki-all-2026');
+assert.deepEqual(merged,ex.concat(wikiSet));
 const wiki=ctx.kopWikiExamSets;
 assert.equal(wikiSet.length,wiki.entries.length);
 assert.equal(wikiSet.length,52);
 assert.equal(wikiSet.filter(q=>q.selfCheckOnly).length,33);
 assert.equal(wikiSet.filter(q=>q.sourceKind==='credit').length,1);
-assert.equal(sourceCount(banks.zkouska,examGroup[1]),wikiSet.length);
 assert.equal(new Set(wikiSet.map(q=>q.id)).size,wikiSet.length);
 const sig = q => JSON.stringify([q.question,q.answers||null]);
 const examSignatures=new Set(ex.map(sig));
 let wikiSignatures=new Set();
-const byP = [7,8,9,10,11,12].map(i=>resolve('zkouska','wiki-lecture-'+i).questions.length);
+const byP = [7,8,9,10,11,12].map(i=>wiki.getQuestions('wiki-lecture-'+i).length);
 assert.equal(byP.reduce((a,b)=>a+b,0),wikiSet.length);
 assert.deepEqual(byP,[1,2,5,9,0,35]);
 for (const q of wikiSet) {
@@ -144,4 +153,4 @@ for (const file of ['index.html','overview.html']) {
   assert.ok(html.includes('scripts/study-banks.js') && html.includes('scripts/study-picker.js'));
   assert.ok(!html.includes('<optgroup'));
 }
-console.log(`PASS: 424 unchanged records, 32 original sets, both routes, legacy aliases, four primary credit sources, separate archive, 57 upstream and ${wikiSet.length} additional audited exam questions, no active-bank overlap.`);
+console.log(`PASS: 424 unchanged records, 32 original sets, both routes, legacy aliases, four primary credit sources, separate archive, 57 upstream and ${wikiSet.length} additional audited questions in one exam pool (109), old Wiki links enter the same topic, no active-bank overlap.`);

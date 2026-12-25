@@ -405,7 +405,7 @@
         if (entry.correct !== undefined) q.correct = Object.assign({}, entry.correct);
         q.note = (original.note ? original.note + "\n\n" : "") +
             entry.note + "\n\n" +
-            "**Historická otázka " + entry.ref + " · ověřený rozsah:** " + pageReference(entry) +
+            "**Historická otázka " + entry.ref + "** · [tester A. Sršně](https://github.com/AlesSrsen/kop-tester). **Ověřený rozsah:** " + pageReference(entry) +
             ". Nejde o oficiální klíč zkoušky 2026.";
         var corroborating = global.kopWikiExamSets && global.kopWikiExamSets.evidence[entry.ref];
         if (corroborating && corroborating.length) {

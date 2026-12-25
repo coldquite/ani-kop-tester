@@ -12,7 +12,7 @@
 .study-fields select { box-sizing:border-box; width:100%; min-width:0; min-height:44px; margin:0; padding:.55rem .65rem; border:1px solid #cbd5e1; border-radius:10px; background:#fff; color:#1e293b; font:500 1rem/1.4 system-ui,sans-serif; text-overflow:ellipsis; }
 .study-picker :focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
 .study-empty { margin:1.25rem 0 0; border-top:1px solid #e2e8f0; padding:1.25rem 0; }
-.study-fields--outside { grid-template-columns:minmax(0, 1fr); }
+.study-fields--single { grid-template-columns:minmax(0, 1fr); }
 .study-context:not([hidden]) { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1rem; margin-top:.5rem; font-size:.8125rem; line-height:1.45; color:#475569; }
 .study-context p { margin:0; flex:1 1 420px; }
 .study-context a { margin-left:auto; color:#475569; font-weight:500; text-decoration:underline; text-underline-offset:2px; padding:.25rem 0; }

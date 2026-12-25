@@ -45,24 +45,20 @@
                 ].concat(lectures("lecture-", 7, 12))),
             read: legacy.getQuestions
         },
-        // Dedicated examination view, with disjoint original tester and supplied Wiki source selections.
+        // A single exam queue; original records keep their own provenance and scoring.
         zkouska: {
             groups: [
-                group("exam-historical", "Starší otázky z testeru",
-                    "Starší tester A. Sršně, vybráno podle rozsahu zkoušky 2026. P9/P10 bez příkladů.",
-                    [set("exam-all-2026", "Všechny vybrané otázky · P7–P12")]
+                group("exam-historical", "Historické otázky",
+                    "Starší tester a FIT Wiki. P9/P10 bez příkladů.",
+                    [set("exam-all-2026", "Všechny historické otázky · P7–P12")]
                         .concat(Object.keys(global.kopExamSets.titles).map(function (lecture) {
                             return set("exam-lecture-" + lecture, "P" + lecture + " · " + global.kopExamSets.titles[lecture]);
-                        }))),
-                group("exam-fit-wiki", "Doplněné z FIT Wiki",
-                    "Další historické otázky z FIT Wiki a sbírek. Jedna pochází ze starého zápočtu; P11 bez otázek.",
-                    [set("wiki-all-2026", "Všechny vybrané otázky · P7–P12")]
-                        .concat(Object.keys(global.kopExamSets.titles).map(function (lecture) {
-                            return set("wiki-lecture-" + lecture, "P" + lecture + " · " + global.kopExamSets.titles[lecture]);
                         })))
             ],
             read: function (id) {
-                return id && id.indexOf("wiki-") === 0 ? global.kopWikiExamSets.getQuestions(id) : global.kopExamSets.getQuestions(id);
+                if (!id || id.indexOf("exam-") !== 0) return [];
+                return global.kopExamSets.getQuestions(id)
+                    .concat(global.kopWikiExamSets.getQuestions(id.replace(/^exam-/, "wiki-")));
             }
         }
     };
@@ -72,7 +68,8 @@
         }
         mode = mode || "zapocet";
         var bank = banks[mode], groups = bank.groups;
-        var id = mode === "zapocet" ? legacy.canonicalId(request) : request;
+        var id = mode === "zapocet" ? legacy.canonicalId(request) :
+            (request && request.replace(/^wiki-/, "exam-"));
         var outsideScope = !!contains(bank.outside, id);
         var currentGroup = outsideScope ? bank.outside : groups.find(function (g) { return contains(g, id); });
         if (!currentGroup && groups.length) {
@@ -92,7 +89,7 @@
         if (mode) query.set("mode", mode);
         if (id) query.set("set", id);
         // Keep navigation on this UI revision even while GitHub Pages/CDN caches older HTML.
-        query.set("v", "wiki-exam-2026-2");
+        query.set("v", "unified-exam-1");
         return path + "?" + query.toString();
     }
     var p = new URLSearchParams(global.location.search);

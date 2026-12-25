@@ -49,11 +49,17 @@
         var bank = study.banks[r.mode];
         var fields = section.querySelector(".study-fields");
         if (r.outsideScope) {
-            fields.classList.add("study-fields--outside");
+            fields.classList.add("study-fields--single");
             groups.parentElement.remove();
             section.querySelector('[for="set-picker"]').firstChild.textContent = "Mimo rozsah zápočtu";
             scopeLink.textContent = "Zpět k zápočtu";
             scopeLink.href = study.url(currentPage, "zapocet", lastRegular("zapocet").id);
+        } else if (r.groups.length === 1) {
+            // With a single exam bank, only the topic is a meaningful choice.
+            fields.classList.add("study-fields--single");
+            groups.parentElement.remove();
+            section.querySelector('[for="set-picker"]').firstChild.textContent = "Téma zkoušky";
+            scopeLink.remove();
         } else {
             r.groups.forEach(function (g) {
                 addOption(groups, g.id, g.label + " (" + study.sourceCount(bank, g) + ")");
@@ -87,7 +93,7 @@
             addOption(parent, s.id, s.label + " (" + n + ")", !n);
         });
         function sync() {
-            if (!r.outsideScope) groups.value = r.group.id;
+            if (!r.outsideScope && r.groups.length > 1) groups.value = r.group.id;
             sets.value = r.id;
         }
         sync();
