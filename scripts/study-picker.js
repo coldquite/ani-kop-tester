@@ -6,21 +6,26 @@
     var currentPage = location.pathname, modeLinks = section.querySelectorAll("[data-mode]");
     var otherPath = section.dataset.otherPage, otherLink = section.querySelector("[data-other-view]");
     var groups = section.querySelector("#group-picker"), sets = section.querySelector("#set-picker");
+    var provenance = section.querySelector("#study-provenance"), scopeLink = section.querySelector("#scope-link");
     var memoryPrefix = "ani-kop:v1:";
     // Optional, per-tab navigation memory; unavailability does not affect quiz data or links.
     function read(key) { try { return sessionStorage.getItem(memoryPrefix + key); } catch (_) { return null; } }
     function write(key, value) { try { sessionStorage.setItem(memoryPrefix + key, value); } catch (_) {} }
+    function lastRegular(mode) {
+        var route = study.resolve(mode, read("last-" + mode));
+        return route.outsideScope ? study.resolve(mode, null) : route;
+    }
     function navigate(id, focus) {
         write("focus", focus);
         window.onbeforeunload = null;
         location.assign(study.url(currentPage, r.mode, id));
     }
-    if (r.group) write("last-" + r.mode, r.id);
+    if (r.group && !r.outsideScope) write("last-" + r.mode, r.id);
     Array.prototype.forEach.call(modeLinks, function (link) {
         var mode = link.dataset.mode;
-        var target = mode === r.mode ? r : study.resolve(mode, read("last-" + mode));
+        var target = mode === r.mode && !r.outsideScope ? r : lastRegular(mode);
         link.href = study.url(currentPage, mode, target.id);
-        if (mode === r.mode) link.setAttribute("aria-current", "page");
+        if (mode === r.mode && !r.outsideScope) link.setAttribute("aria-current", "page");
     });
     otherLink.href = study.url(otherPath, r.mode, r.id);
     if (!r.mode) otherLink.hidden = true;
@@ -30,32 +35,67 @@
         if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || event.button !== 0) return;
         var link = event.target.closest("a");
         if (!link) return;
-        if (link.dataset.mode === r.mode) { event.preventDefault(); return; }
+        if (link.dataset.mode === r.mode && !r.outsideScope) { event.preventDefault(); return; }
         window.onbeforeunload = null;
         if (link.dataset.mode) write("focus", "mode-" + link.dataset.mode);
+        if (link === scopeLink) write("focus", "scope-link");
     });
-    function addOption(select, value, title, disabled) {
+    function addOption(parent, value, title, disabled) {
         var option = document.createElement("option");
         option.value = value; option.textContent = title; option.disabled = !!disabled;
-        select.appendChild(option);
+        parent.appendChild(option);
     }
     if (r.group) {
-        r.groups.forEach(function (g) { addOption(groups, g.id, g.label); });
+        var bank = study.banks[r.mode];
+        var fields = section.querySelector(".study-fields");
+        if (r.outsideScope) {
+            fields.classList.add("study-fields--outside");
+            groups.parentElement.remove();
+            section.querySelector('[for="set-picker"]').firstChild.textContent = "Mimo rozsah zápočtu";
+            scopeLink.textContent = "Zpět k zápočtu";
+            scopeLink.href = study.url(currentPage, "zapocet", lastRegular("zapocet").id);
+        } else {
+            r.groups.forEach(function (g) {
+                addOption(groups, g.id, g.label + " (" + study.sourceCount(bank, g) + ")");
+            });
+            groups.addEventListener("change", function () {
+                var group = r.groups.find(function (g) { return g.id === groups.value; });
+                var first = group.sets.find(function (s) { return bank.read(s.id).length; });
+                navigate((first || group.sets[0]).id, "group-picker");
+            });
+            if (r.mode === "zapocet") {
+                scopeLink.textContent = "Archiv a další témata";
+                scopeLink.href = study.url(currentPage, "zapocet", "archive");
+            } else {
+                scopeLink.remove();
+            }
+        }
+        provenance.textContent = r.group.description;
+        provenance.parentElement.hidden = false;
+        var lectureGroup;
         r.group.sets.forEach(function (s) {
-            var n = study.banks[r.mode].read(s.id).length;
-            addOption(sets, s.id, s.label + " (" + n + ")", !n);
+            var n = bank.read(s.id).length;
+            var parent = sets;
+            if (/^(ai-)?lecture-/.test(s.id)) {
+                if (!lectureGroup) {
+                    lectureGroup = document.createElement("optgroup");
+                    lectureGroup.label = "Jednotlivé přednášky";
+                    sets.appendChild(lectureGroup);
+                }
+                parent = lectureGroup;
+            }
+            addOption(parent, s.id, s.label + " (" + n + ")", !n);
         });
-        function sync() { groups.value = r.group.id; sets.value = r.id; }
+        function sync() {
+            if (!r.outsideScope) groups.value = r.group.id;
+            sets.value = r.id;
+        }
         sync();
         window.addEventListener("pageshow", sync); // Back/forward cache may retain a changed select.
-        groups.addEventListener("change", function () {
-            var group = r.groups.find(function (g) { return g.id === groups.value; });
-            var first = group.sets.find(function (s) { return study.banks[r.mode].read(s.id).length; });
-            navigate((first || group.sets[0]).id, "group-picker");
-        });
         sets.addEventListener("change", function () { navigate(sets.value, "set-picker"); });
     } else {
         section.querySelector(".study-fields").remove();
+        provenance.parentElement.remove();
     }
     var empty = section.querySelector(".study-empty");
     if (!r.questions.length) {

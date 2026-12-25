@@ -6,20 +6,24 @@ Webová aplikace pro procvičování otázek z předmětu ANI-KOP.
 
 ## Použití
 
-V [testeru](https://coldquite.github.io/ani-kop-tester/) zvolte **Zápočet**, skupinu a konkrétní sadu. Číslo v závorce je počet otázek v této sadě. **Přehled otázek** otevře tutéž sadu s vyhledáváním. [Zkouška](https://coldquite.github.io/ani-kop-tester/?mode=zkouska) je samostatný režim a zatím nemá žádné otázky.
+V [testeru](https://coldquite.github.io/ani-kop-tester/) zvolte **Zápočet**, původ otázek a sadu či téma. Číslo v závorce je počet otázek. Běžná příprava odděluje čtyři zdroje: 98 starších testových otázek k P1–P6, 34 rekonstrukcí ze studentských zpráv 2026, 125 AI otázek podle přednášek 2026 a 15 doplňkových otázek ze staršího přípravného PDF. **Přehled otázek** otevře tutéž sadu s vyhledáváním. [Zkouška](https://coldquite.github.io/ani-kop-tester/?mode=zkouska) je samostatný režim a zatím nemá žádné otázky.
 
 ### Sady otázek
 
 - **Průběžný test (P1–P6):** témata první poloviny předmětu (kombinatorické problémy, třídy složitosti, NP-úplnost, stavový prostor, SAT/SMT a ILP/CSP).
+- **Jednotlivé přednášky:** samostatné sady P1 až P6.
+
+Odkaz **Archiv a další témata** otevírá samostatný výběr mimo běžnou zápočtovou přípravu. Zůstávají v něm všechny původní sady:
+
 - **Druhá část semestru (P7–P12):** randomizované algoritmy, experimenty, simulované ochlazování, simulovaná evoluce, vícekriteriální a globální metody.
 - **Aktuální témata:** sjednocení obou částí bez archivních otázek.
 - **Starší témata (archiv):** otázky ke starší osnově, např. aproximační schémata, obvodová složitost a bayesovská optimalizace.
 - **Celá historická banka včetně archivu:** všech 250 původních otázek; nezahrnuje studentské rekonstrukce, doplňkové PDF ani AI trénink.
-- **Jednotlivé přednášky:** samostatné sady P1 až P12; přednášky bez dostupných otázek jsou v nabídce označeny a nelze je vybrat.
+- **Jednotlivé přednášky:** samostatné sady P7 až P12; přednášky bez dostupných otázek jsou v nabídce označeny a nelze je vybrat.
 
 **Audit prvního testu (9. 11. 2026):** sada P1–P6 byla zkontrolována vůči přednáškám ANI-KOP00–05. Z 109 na 98 otázek; otázky o simulovaném ochlazování a experimentálním hodnocení heuristik již do prvního testu nepatří. Problematické historické formulace zůstaly v archivu, neodstranily se ze zdrojů. [Podrobná tabulka změn](docs/midterm-scope-audit-2026-11-09.md).
 
-Zdroje otázek pocházejí ze starších verzí předmětu. Přiřazení k přednáškám je **orientační tematická klasifikace**, nikoli potvrzený rozsah nebo zadání testu 2026. Staré odkazy bez `mode` patří do **Zápočtu**: `?set=assessment` otevírá první část, `?set=exam` druhou část P7–P12 (nikoli nový režim Zkouška).
+Zdroje otázek pocházejí ze starších verzí předmětu. Přiřazení k přednáškám je **orientační tematická klasifikace**, nikoli potvrzený rozsah nebo zadání testu 2026. Staré odkazy bez `mode` patří do **Zápočtu**: `?set=assessment` otevírá první část, `?set=exam` druhou část P7–P12 v odděleném archivu (nikoli nový režim Zkouška).
 
 Aplikace je statická a lze ji nasadit pomocí GitHub Pages.
 

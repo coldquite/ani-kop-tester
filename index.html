@@ -45,8 +45,8 @@
     <script type="text/javascript" src="scripts/reported-questions-2026-11.js"></script>
     <script type="text/javascript" src="scripts/image-paths.js"></script>
     <script type="text/javascript" src="scripts/question-sets.js"></script>
-    <script src="scripts/study-banks.js"></script>
-    <link rel="stylesheet" href="style/study-picker.css" />
+    <script src="scripts/study-banks.js?v=source-scope-2"></script>
+    <link rel="stylesheet" href="style/study-picker.css?v=source-scope-2" />
     <script type="text/javascript" src="scripts/app.js?v=study-modes"></script>
 
     <link rel="stylesheet" href="style/main.css" />
@@ -66,8 +66,12 @@
           <a class="study-peer" data-other-view href="overview.html">Přehled otázek</a>
         </div>
         <div class="study-fields">
-          <label for="group-picker">Skupina otázek<select id="group-picker"></select></label>
-          <label for="set-picker">Sada<select id="set-picker"></select></label>
+          <label for="group-picker">Původ otázek<select id="group-picker" aria-describedby="study-provenance"></select></label>
+          <label for="set-picker">Sada / téma<select id="set-picker"></select></label>
+        </div>
+        <div class="study-context" hidden>
+          <p id="study-provenance"></p>
+          <a id="scope-link" href="?mode=zapocet&amp;set=archive"></a>
         </div>
         <p class="study-empty" hidden></p>
       </section>
@@ -377,7 +381,7 @@
       </footer>
     </main>
 
-    <script src="scripts/study-picker.js"></script>
+    <script src="scripts/study-picker.js?v=source-scope-2"></script>
     <script>
       if (window.kopStudy.route.questions.length) {
         window.onbeforeunload = function () { return "Přerušit test?"; };
