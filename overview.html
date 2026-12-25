@@ -39,11 +39,12 @@
     <script type="text/javascript" src="scripts/image-paths.js"></script>
     <script type="text/javascript" src="scripts/question-sets.js"></script>
 
-    <script src="scripts/exam/wiki-exam-2026.js?v=exam-editorial-1"></script>
-    <script src="scripts/exam/exam-2026-selection.js?v=exam-editorial-1"></script>
-    <script src="scripts/exam/exam-editorial-2026.js?v=exam-editorial-1"></script>
-    <script src="scripts/study-banks.js?v=exam-editorial-1"></script>
-    <link rel="stylesheet" href="style/study-picker.css?v=exam-editorial-1" />
+    <script src="scripts/exam/wiki-exam-2026.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/exam/exam-2026-selection.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/exam/exam-editorial-2026.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/exam/exam-ai-2026.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/study-banks.js?v=exam-ai-2026-1"></script>
+    <link rel="stylesheet" href="style/study-picker.css?v=exam-ai-2026-1" />
     <link rel="stylesheet" href="style/main.css" />
 </head>
 
@@ -109,7 +110,7 @@
                         <div class="flex-1">
                             <span
                                 class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium mb-2 bg-blue-800 text-blue-100">
-                                <span ng-if="q.image" class="mr-1">🖼️</span>#{{ $index + 1 }}
+                                <span ng-if="q.image" class="mr-1">🖼️</span>#{{ $index + 1 }}<span ng-if="q.examSource"> · {{ q.examOrigin === 'ai' ? 'AI podle přednášek 2026' : 'Historická otázka' }}</span>
                             </span>
                             <h2 class="text-lg font-semibold text-white leading-relaxed"
                                 ng-bind-html="renderMath(q.question)"></h2>
@@ -351,7 +352,7 @@
         ]);
     </script>
 
-    <script src="scripts/study-picker.js?v=exam-editorial-1"></script>
+    <script src="scripts/study-picker.js?v=exam-ai-2026-1"></script>
 </body>
 
 </html>

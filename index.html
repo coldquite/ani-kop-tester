@@ -45,12 +45,13 @@
     <script type="text/javascript" src="scripts/reported-questions-2026-11.js"></script>
     <script type="text/javascript" src="scripts/image-paths.js"></script>
     <script type="text/javascript" src="scripts/question-sets.js"></script>
-    <script src="scripts/exam/wiki-exam-2026.js?v=exam-editorial-1"></script>
-    <script src="scripts/exam/exam-2026-selection.js?v=exam-editorial-1"></script>
-    <script src="scripts/exam/exam-editorial-2026.js?v=exam-editorial-1"></script>
-    <script src="scripts/study-banks.js?v=exam-editorial-1"></script>
-    <link rel="stylesheet" href="style/study-picker.css?v=exam-editorial-1" />
-    <script type="text/javascript" src="scripts/app.js?v=exam-editorial-1"></script>
+    <script src="scripts/exam/wiki-exam-2026.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/exam/exam-2026-selection.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/exam/exam-editorial-2026.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/exam/exam-ai-2026.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/study-banks.js?v=exam-ai-2026-1"></script>
+    <link rel="stylesheet" href="style/study-picker.css?v=exam-ai-2026-1" />
+    <script type="text/javascript" src="scripts/app.js?v=exam-ai-2026-1"></script>
 
     <link rel="stylesheet" href="style/main.css" />
   </head>
@@ -93,6 +94,7 @@
         class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden mb-6"
       >
         <header class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+          <p ng-if="questionOriginLabel" class="text-xs font-medium text-blue-100 mb-1">{{ questionOriginLabel }}</p>
           <h1
             class="text-lg md:text-xl font-semibold text-white leading-relaxed"
           >
@@ -395,7 +397,7 @@
       </footer>
     </main>
 
-    <script src="scripts/study-picker.js?v=exam-editorial-1"></script>
+    <script src="scripts/study-picker.js?v=exam-ai-2026-1"></script>
     <script>
       if (window.kopStudy.route.questions.length) {
         window.onbeforeunload = function () { return "Přerušit test?"; };

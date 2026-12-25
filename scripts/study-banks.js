@@ -15,6 +15,12 @@
     function contains(group, id) {
         return group && group.sets.some(function (s) { return s.id === id; });
     }
+    function examTopics(prefix) {
+        return [set(prefix + "all-2026", "Všechny přednášky · P7–P12")]
+            .concat(Object.keys(global.kopExamSets.titles).map(function (lecture) {
+                return set(prefix + "lecture-" + lecture, "P" + lecture + " · " + global.kopExamSets.titles[lecture]);
+            }));
+    }
     var reports = global.reportedQuestionSetLabels;
     var banks = {
         zapocet: {
@@ -45,17 +51,27 @@
                 ].concat(lectures("lecture-", 7, 12))),
             read: legacy.getQuestions
         },
-        // A single exam queue; original records keep their own provenance and scoring.
+        // A combined queue, plus two source-specific views of the same stable records.
         zkouska: {
             groups: [
+                group("exam-combined", "Všechny otázky",
+                    "Historické i nové AI otázky podle přednášek 2026. P9/P10 bez příkladů.",
+                    examTopics("exam-combined-")),
                 group("exam-historical", "Historické otázky",
-                    "Historické otázky po redakční revizi. P9/P10 bez příkladů.",
-                    [set("exam-all-2026", "Všechny historické otázky · P7–P12")]
-                        .concat(Object.keys(global.kopExamSets.titles).map(function (lecture) {
-                            return set("exam-lecture-" + lecture, "P" + lecture + " · " + global.kopExamSets.titles[lecture]);
-                        })))
+                    "Starší tester a FIT Wiki po redakční revizi.",
+                    examTopics("exam-")),
+                group("exam-ai", "AI podle přednášek 2026",
+                    "Nově vytvořené studijní otázky, nikoli skutečná zadání zkoušky.",
+                    examTopics("exam-ai-"))
             ],
-            read: global.kopExamEditorial.getQuestions
+            read: function (id) {
+                if (/^exam-combined-/.test(id || "")) {
+                    return global.kopExamEditorial.getQuestions(id.replace("exam-combined-", "exam-"))
+                        .concat(global.kopExamAI.getQuestions(id.replace("exam-combined-", "exam-ai-")));
+                }
+                if (/^exam-ai-/.test(id || "")) return global.kopExamAI.getQuestions(id);
+                return global.kopExamEditorial.getQuestions(id);
+            }
         }
     };
     function resolve(mode, request) {
@@ -85,7 +101,7 @@
         if (mode) query.set("mode", mode);
         if (id) query.set("set", id);
         // Keep navigation on this UI revision even while GitHub Pages/CDN caches older HTML.
-        query.set("v", "exam-editorial-1");
+        query.set("v", "exam-ai-2026-1");
         return path + "?" + query.toString();
     }
     var p = new URLSearchParams(global.location.search);

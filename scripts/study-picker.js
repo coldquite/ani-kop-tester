@@ -11,8 +11,9 @@
     // Optional, per-tab navigation memory; unavailability does not affect quiz data or links.
     function read(key) { try { return sessionStorage.getItem(memoryPrefix + key); } catch (_) { return null; } }
     function write(key, value) { try { sessionStorage.setItem(memoryPrefix + key, value); } catch (_) {} }
+    function lastKey(mode) { return mode === "zkouska" ? "last-zkouska-v2" : "last-" + mode; }
     function lastRegular(mode) {
-        var route = study.resolve(mode, read("last-" + mode));
+        var route = study.resolve(mode, read(lastKey(mode)));
         return route.outsideScope ? study.resolve(mode, null) : route;
     }
     function navigate(id, focus) {
@@ -20,7 +21,7 @@
         window.onbeforeunload = null;
         location.assign(study.url(currentPage, r.mode, id));
     }
-    if (r.group && !r.outsideScope) write("last-" + r.mode, r.id);
+    if (r.group && !r.outsideScope) write(lastKey(r.mode), r.id);
     Array.prototype.forEach.call(modeLinks, function (link) {
         var mode = link.dataset.mode;
         var target = mode === r.mode && !r.outsideScope ? r : lastRegular(mode);
@@ -66,7 +67,11 @@
             });
             groups.addEventListener("change", function () {
                 var group = r.groups.find(function (g) { return g.id === groups.value; });
-                var first = group.sets.find(function (s) { return bank.read(s.id).length; });
+                var lecture = r.mode === "zkouska" && r.id.match(/lecture-(\d+)$/);
+                var same = lecture && group.sets.find(function (s) {
+                    return s.id.endsWith("lecture-" + lecture[1]) && bank.read(s.id).length;
+                });
+                var first = same || group.sets.find(function (s) { return bank.read(s.id).length; });
                 navigate((first || group.sets[0]).id, "group-picker");
             });
             if (r.mode === "zapocet") {
@@ -74,6 +79,7 @@
                 scopeLink.href = study.url(currentPage, "zapocet", "archive");
             } else {
                 scopeLink.remove();
+                section.querySelector('[for="set-picker"]').firstChild.textContent = "Téma zkoušky";
             }
         }
         provenance.textContent = r.group.description;
@@ -82,7 +88,7 @@
         r.group.sets.forEach(function (s) {
             var n = bank.read(s.id).length;
             var parent = sets;
-            if (/^(?:(?:ai|exam|wiki)-)?lecture-/.test(s.id)) {
+            if (/^(?:(?:ai|exam(?:-combined|-ai)?|wiki)-)?lecture-/.test(s.id)) {
                 if (!lectureGroup) {
                     lectureGroup = document.createElement("optgroup");
                     lectureGroup.label = "Jednotlivé přednášky";

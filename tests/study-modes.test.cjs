@@ -11,7 +11,7 @@ const run = file => vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8
 ['scripts/questions.js', 'scripts/exam/exam-questions-converted.js',
  ...Array.from({length:6}, (_, i) => 'scripts/ai-generated/lecture-0' + (i + 1) + '.js'),
  'scripts/pdf-prep-questions.js', 'scripts/reported-questions-2026-11.js',
- 'scripts/image-paths.js', 'scripts/question-sets.js', 'scripts/exam/wiki-exam-2026.js', 'scripts/exam/exam-2026-selection.js', 'scripts/exam/exam-editorial-2026.js', 'scripts/study-banks.js'].forEach(run);
+ 'scripts/image-paths.js', 'scripts/question-sets.js', 'scripts/exam/wiki-exam-2026.js', 'scripts/exam/exam-2026-selection.js', 'scripts/exam/exam-editorial-2026.js', 'scripts/exam/exam-ai-2026.js', 'scripts/study-banks.js'].forEach(run);
 const {resolve, banks, sourceCount, url} = ctx.kopStudy;
 const primary = banks.zapocet.groups;
 const outside = banks.zapocet.outside.sets.map(s => s.id);
@@ -40,12 +40,12 @@ for (const id of credit) {
   assert.equal(r.id, id);
   assert.deepEqual(r.questions, ctx.kopQuestionSets.getQuestions(id));
   assert.equal(resolve(null,id).id, id);
-  assert.equal(resolve('zkouska', id).questions.length, 67);
-  assert.equal(resolve('zkouska', id).id, 'exam-all-2026');
+  assert.equal(resolve('zkouska', id).questions.length, 149);
+  assert.equal(resolve('zkouska', id).id, 'exam-combined-all-2026');
   for (const page of ['index.html','overview.html']) {
     const p = new URL(url(page, r.mode, r.id), 'https://example.test/').searchParams;
     assert.equal(resolve(p.get('mode'),p.get('set')).id, id);
-    assert.equal(p.get('v'),'exam-editorial-1');
+    assert.equal(p.get('v'),'exam-ai-2026-1');
   }
 }
 assert.equal(resolve(null, 'assessment').id, 'midterm');
@@ -56,17 +56,23 @@ assert.equal(resolve(null, null).questions.length, 98);
 assert.equal(resolve(null, 'broken').id, 'midterm'); // historical default
 assert.equal(resolve('zapocet', 'lecture-11').questions.length, 0);
 const examGroup = banks.zkouska.groups;
-assert.equal(examGroup.length, 1);
-const merged = resolve('zkouska', null).questions;
+assert.equal(examGroup.length,3);
+assert.deepEqual(Array.from(examGroup,g=>g.id),['exam-combined','exam-historical','exam-ai']);
+assert.deepEqual(Array.from(examGroup,g=>sourceCount(banks.zkouska,g)),[149,67,82]);
+const combined=resolve('zkouska',null).questions;
+assert.equal(combined.length,149);
+assert.equal(new Set(combined.map(q=>q.id)).size,149);
+assert.deepEqual([7,8,9,10,11,12].map(i=>resolve('zkouska','exam-combined-lecture-'+i).questions.length),[20,24,23,34,21,27]);
+const merged = resolve('zkouska','exam-all-2026').questions;
 const ex = ctx.kopExamSets.getQuestions('exam-all-2026');
 assert.equal(ex.length, 57);
 assert.equal(merged.length, 67);
 assert.equal(new Set(merged.map(q=>q.id)).size,67);
-assert.equal(sourceCount(banks.zkouska, examGroup[0]),67);
+assert.equal(sourceCount(banks.zkouska, examGroup[1]),67);
 assert.equal(new Set(ex.map(q=>q.examSource)).size,57);
 assert.deepEqual([7,8,9,10,11,12].map(i=>resolve('zkouska','exam-lecture-'+i).questions.length),[5,11,13,23,0,15]);
-assert.deepEqual(new Set(merged),new Set(examGroup[0].sets.slice(1).flatMap(s=>resolve('zkouska',s.id).questions)));
-for (const set of examGroup[0].sets) {
+assert.deepEqual(new Set(merged),new Set(examGroup[1].sets.slice(1).flatMap(s=>resolve('zkouska',s.id).questions)));
+for (const set of examGroup[1].sets) {
   const historical=resolve('zkouska',set.id.replace(/^exam-/, 'wiki-'));
   assert.equal(historical.id,set.id);
   assert.deepEqual(historical.questions,resolve('zkouska',set.id).questions);
@@ -92,10 +98,10 @@ for(const q of ex) {
 assert.deepEqual(Array.from(entries.filter(x=>x.answer||x.correct), x=>x.ref).sort(), ['A47','A50','A54','A56','A66','A67','E64'].sort());
 for (const value of ['assessment','exam','lecture-11','unknown',null]) {
   const r = resolve('zkouska', value);
-  assert.equal(r.id,'exam-all-2026');
-  assert.equal(r.questions.length,67);
+  assert.equal(r.id,'exam-combined-all-2026');
+  assert.equal(r.questions.length,149);
   assert.equal(r.outsideScope,false);
-  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-all-2026&v=exam-editorial-1');
+  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-combined-all-2026&v=exam-ai-2026-1');
 }
 assert.equal(resolve('zapocet','exam-lecture-7').id,'midterm');
 assert.equal(resolve('zkouska','exam-lecture-11').questions.length,0);
@@ -130,6 +136,29 @@ assert.equal(reviewRows.length,109);
 assert.equal(reviewRows.filter(x=>x.includes('| Vyřazeno |')).length,42);
 assert.equal(reviewRows.filter(x=>x.includes('| Upřesněno |')).length,19);
 assert.deepEqual(reviewRows.map(x=>x.split('`')[1]).sort(),Array.from(raw,q=>q.examSource).sort());
+const ai=ctx.kopExamAI.getQuestions('exam-ai-all-2026');
+assert.equal(ai.length,82);
+assert.equal(new Set(ai.map(q=>q.id)).size,82);
+assert.deepEqual(combined,merged.concat(ai));
+assert.deepEqual([7,8,9,10,11,12].map(i=>resolve('zkouska','exam-ai-lecture-'+i).questions.length),[15,13,10,11,21,12]);
+const seen=new Set(raw.map(q=>JSON.stringify([q.question,q.answers||null])).concat(primaryQuestions.map(q=>JSON.stringify([q.question,q.answers||null]))));
+for(const q of ai){
+  const signature=JSON.stringify([q.question,q.answers||null]);
+  assert.ok(!seen.has(signature),q.id);seen.add(signature);
+  assert.equal(q.examOrigin,'ai');
+  assert.equal(q.sourceKind,'ai');
+  assert.ok(q.note.includes('AI podle přednášek 2026') && q.note.includes('nikoli historické ani oficiální zadání'));
+  const entry=ctx.kopExamAI.entries.find(e=>'exam-ai-'+e.id===q.id);
+  assert.equal(q.question,entry.question);
+  if(entry.format==='multiple'){
+    assert.deepEqual(Array.from(Object.keys(q.correct)),Array.from(Object.keys(q.answers)));
+    assert.deepEqual(Object.keys(q.correct).filter(k=>q.correct[k]===1).map(Number),Array.from(entry.correct));
+    assert.deepEqual(Array.from(Object.values(q.answers)),Array.from(entry.answers));
+  } else {assert.equal(q.answer,entry.explanation);assert.ok(!q.answers&&!q.correct);}
+}
+assert.ok(ai.some(q=>q.correct&&Object.values(q.correct).every(v=>v===0)));
+assert.ok(ai.some(q=>q.correct&&Object.values(q.correct).every(v=>v===1)));
+assert.ok(merged.every(q=>!q.examOrigin));
 const wiki=ctx.kopWikiExamSets;
 assert.equal(wikiSet.length,wiki.entries.length);
 assert.equal(wikiSet.length,52);
@@ -181,4 +210,4 @@ for (const file of ['index.html','overview.html']) {
   assert.ok(html.includes('scripts/study-banks.js') && html.includes('scripts/study-picker.js'));
   assert.ok(!html.includes('<optgroup'));
 }
-console.log(`PASS: 424 unchanged records, 32 original sets, both routes, legacy aliases, four primary credit sources, separate archive, 109 archived source cards preserved; 67 active after 42 exclusions and 19 clarifications; old Wiki links enter the same topic, no active-bank overlap.`);
+console.log(`PASS: 424 unchanged records, 32 original sets, both routes, legacy aliases, four primary credit sources, separate archive, 109 archived source cards preserved; 67 active after 42 exclusions and 19 clarifications, 82 distinct AI cards, 149 combined; old Wiki links enter historical topic, no active-bank overlap.`);

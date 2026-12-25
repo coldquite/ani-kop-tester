@@ -148,6 +148,7 @@
 
             $scope.questionText = questions.question;
             $scope.questionInstruction = questions.instruction || "";
+            $scope.questionOriginLabel = questions.examSource ? (questions.examOrigin === "ai" ? "AI podle přednášek 2026" : "Historická otázka") : "";
             $scope.selfCheckOnly = !!questions.selfCheckOnly;
 
             if (questions.note) {
