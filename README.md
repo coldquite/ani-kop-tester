@@ -6,7 +6,7 @@ Webová aplikace pro procvičování otázek z předmětu ANI-KOP.
 
 ## Použití
 
-Otevřete `index.html` a vyberte tematickou sadu otázek podle harmonogramu ANI-KOP 2026. Přehled otázek je dostupný v `overview.html`.
+V [testeru](https://coldquite.github.io/ani-kop-tester/) zvolte **Zápočet**, skupinu a konkrétní sadu. Číslo v závorce je počet otázek v této sadě. **Přehled otázek** otevře tutéž sadu s vyhledáváním. [Zkouška](https://coldquite.github.io/ani-kop-tester/?mode=zkouska) je samostatný režim a zatím nemá žádné otázky.
 
 ### Sady otázek
 
@@ -14,12 +14,12 @@ Otevřete `index.html` a vyberte tematickou sadu otázek podle harmonogramu ANI-
 - **Druhá část semestru (P7–P12):** randomizované algoritmy, experimenty, simulované ochlazování, simulovaná evoluce, vícekriteriální a globální metody.
 - **Aktuální témata:** sjednocení obou částí bez archivních otázek.
 - **Starší témata (archiv):** otázky ke starší osnově, např. aproximační schémata, obvodová složitost a bayesovská optimalizace.
-- **Všechny otázky:** kompletní původní databáze bez vynechání.
+- **Celá historická banka včetně archivu:** všech 250 původních otázek; nezahrnuje studentské rekonstrukce, doplňkové PDF ani AI trénink.
 - **Jednotlivé přednášky:** samostatné sady P1 až P12; přednášky bez dostupných otázek jsou v nabídce označeny a nelze je vybrat.
 
 **Audit prvního testu (9. 11. 2026):** sada P1–P6 byla zkontrolována vůči přednáškám ANI-KOP00–05. Z 109 na 98 otázek; otázky o simulovaném ochlazování a experimentálním hodnocení heuristik již do prvního testu nepatří. Problematické historické formulace zůstaly v archivu, neodstranily se ze zdrojů. [Podrobná tabulka změn](docs/midterm-scope-audit-2026-11-09.md).
 
-Zdroje otázek pocházejí ze starších verzí předmětu. Přiřazení k přednáškám je **orientační tematická klasifikace**, nikoli potvrzený rozsah nebo zadání testu 2026. Původní odkazy `?set=assessment` a `?set=exam` se přesměrují na nové sady.
+Zdroje otázek pocházejí ze starších verzí předmětu. Přiřazení k přednáškám je **orientační tematická klasifikace**, nikoli potvrzený rozsah nebo zadání testu 2026. Staré odkazy bez `mode` patří do **Zápočtu**: `?set=assessment` otevírá první část, `?set=exam` druhou část P7–P12 (nikoli nový režim Zkouška).
 
 Aplikace je statická a lze ji nasadit pomocí GitHub Pages.
 
@@ -29,7 +29,9 @@ Aplikace je statická a lze ji nasadit pomocí GitHub Pages.
 - `overview.html` – přehled otázek
 - `scripts/questions.js` – původní otázky ze sady Assessment
 - `scripts/exam/exam-questions-converted.js` – původní otázky ze sady Exam
-- `scripts/question-sets.js` – tematická klasifikace a výběr sad podle přednášek
+- `scripts/question-sets.js` – původní tematická klasifikace zápočtových sad
+- `scripts/study-banks.js` – oddělené banky režimů, skupiny, společný výběr a adresy pro obě stránky
+- `scripts/study-picker.js` – přepínač režimů a výběr sady
 
 ## Rekonstrukce ze studentských zpráv z listopadu 2026
 
@@ -87,4 +89,3 @@ Otázky obsahují číslo stránky historického dokumentu a upozornění na neo
 ### Obrázky v otázkách
 
 Historické PNG soubory v `assets/exam` jsou verzované přes Git LFS a v GitHub Pages se při přímém čtení mohou načítat jako textový ukazatel místo obrázku. `scripts/image-paths.js` přepíše adresy těchto obrázků na `media.githubusercontent.com` a zachová odkazy na původní GitHub soubory jako fallback při chybě načtení. Funguje v testu i v přehledu; nemění původní otázky ani soubory PNG.
-

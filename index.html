@@ -45,7 +45,9 @@
     <script type="text/javascript" src="scripts/reported-questions-2026-11.js"></script>
     <script type="text/javascript" src="scripts/image-paths.js"></script>
     <script type="text/javascript" src="scripts/question-sets.js"></script>
-    <script type="text/javascript" src="scripts/app.js"></script>
+    <script src="scripts/study-banks.js"></script>
+    <link rel="stylesheet" href="style/study-picker.css" />
+    <script type="text/javascript" src="scripts/app.js?v=study-modes"></script>
 
     <link rel="stylesheet" href="style/main.css" />
   </head>
@@ -54,61 +56,23 @@
     ng-app="paaApp"
     class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen"
   >
-    <!-- Question Set Selector -->
     <div class="max-w-4xl mx-auto px-4 pt-6">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-        <div class="flex items-center gap-3">
-          <label class="text-slate-600 font-medium">Sada otázek:</label>
-          <select
-            id="questionSetSelector"
-            class="px-4 py-2 border-2 border-slate-200 rounded-xl bg-white text-slate-700 font-medium focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all cursor-pointer"
-          >
-            <option value="midterm">Průběžný test · P1–P6</option>
-            <optgroup label="Studentské zprávy · rekonstrukce zadání a odpovědí">
-              <option value="report-2026-11-12-hulle">12. 11. · Hülle · rekonstrukce</option>
-              <option value="report-2026-11-11-wednesday">Středa 11. 11. · rekonstrukce</option>
-              <option value="report-ani-extra">ANI · další studentská sbírka · rekonstrukce</option>
-            </optgroup>
-            <option value="second">Druhá část semestru · P7–P12</option>
-            <option value="current">Aktuální témata · P1–P12</option>
-            <option value="all">Všechny otázky · včetně archivu</option>
-            <option value="archive">Starší témata · archiv</option>
-            <optgroup label="Jednotlivé přednášky 2026">
-              <option value="lecture-1">P1 · Úvod a kombinatorické problémy</option>
-              <option value="lecture-2">P2 · P, NP, co-NP a polynomiální hierarchie</option>
-              <option value="lecture-3">P3 · NP-úplnost a NP-těžkost</option>
-              <option value="lecture-4">P4 · Stavový prostor, lokální heuristiky, B&B</option>
-              <option value="lecture-5">P5 · SAT a SMT</option>
-              <option value="lecture-6">P6 · ILP a CSP</option>
-              <option value="lecture-7">P7 · Randomizované algoritmy</option>
-              <option value="lecture-8">P8 · Experimenty a parametrizované heuristiky</option>
-              <option value="lecture-9">P9 · Simulované ochlazování</option>
-              <option value="lecture-10">P10 · Simulovaná evoluce I</option>
-              <option value="lecture-11">P11 · Vícekriteriální a evoluční metody</option>
-              <option value="lecture-12">P12 · Globální metody</option>
-            </optgroup>
-            <optgroup label="Doplněk z historické přípravy NI-KOP · ověřte podle ANI-KOP 2026">
-              <option value="pdf-all">Všechny nové otázky z přípravy NI-KOP</option>
-              <option value="pdf-p1">P1 · Modelování a NPO</option>
-              <option value="pdf-p2">P2 · Třídy složitosti</option>
-              <option value="pdf-p3">P3 · Redukce a důkazy</option>
-              <option value="pdf-p4">P4 · Stavový prostor</option>
-            </optgroup>
-            <optgroup label="AI-generated · pouze tréninkové otázky (nikoli reálný test)">
-              <option value="ai-lecture-1">AI-generated · P1 Kombinatorické problémy</option>
-              <option value="ai-lecture-2">AI-generated · P2 P, NP, co-NP a polynomiální hierarchie</option>
-              <option value="ai-lecture-3">AI-generated · P3 NP-těžkost, NP-úplnost a redukce</option>
-              <option value="ai-lecture-4">AI-generated · P4 Stavový prostor, větve a hranice</option>
-              <option value="ai-lecture-5">AI-generated · P5 SAT a SMT</option>
-              <option value="ai-lecture-6">AI-generated · P6 ILP a CSP</option>
-              <option value="ai-all">AI-generated · všechny připravené přednášky</option>
-            </optgroup>
-          </select>
+      <section class="study-picker" data-study-picker data-other-page="overview.html" aria-label="Výběr otázek">
+        <div class="study-top">
+          <nav class="study-modes" aria-label="Režim přípravy">
+            <a id="mode-zapocet" data-mode="zapocet" href="?mode=zapocet">Zápočet</a>
+            <a id="mode-zkouska" data-mode="zkouska" href="?mode=zkouska">Zkouška</a>
+          </nav>
+          <a class="study-peer" data-other-view href="overview.html">Přehled otázek</a>
         </div>
-        <span id="questionCount" class="text-sm text-slate-500"></span>
-      </div>
+        <div class="study-fields">
+          <label for="group-picker">Skupina otázek<select id="group-picker"></select></label>
+          <label for="set-picker">Sada<select id="set-picker"></select></label>
+        </div>
+        <p class="study-empty" hidden></p>
+      </section>
     </div>
-    <main
+    <main data-question-content
       class="max-w-4xl mx-auto px-4 py-4"
       ng-controller="QuestionsController"
     >
@@ -352,26 +316,7 @@
             </span>
           </div>
         </div>
-        <a
-          id="overviewLink"
-          href="overview.html"
-          class="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition-colors border border-slate-200"
-        >
-          <svg
-            class="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-            />
-          </svg>
-          Přehled otázek
-        </a>
+
       </section>
 
       <!-- Answer Evaluation Legend -->
@@ -432,35 +377,11 @@
       </footer>
     </main>
 
-    <script type="text/javascript">
-      // Question set management
-      (function () {
-        var urlParams = new URLSearchParams(window.location.search);
-        var questionSet = window.kopQuestionSets.canonicalId(urlParams.get("set"));
-
-        var selector = document.getElementById("questionSetSelector");
-        var countDisplay = document.getElementById("questionCount");
-        var overviewLink = document.getElementById("overviewLink");
-
-        window.kopQuestionSets.prepareSelector(selector, questionSet);
-        overviewLink.href = "overview.html?set=" + questionSet;
-
-        window.activeQuestions = window.kopQuestionSets.getQuestions(questionSet);
-        countDisplay.textContent = window.activeQuestions.length + " otázek";
-
-        // Handle selector change
-        selector.addEventListener("change", function () {
-          var newSet = this.value;
-          var newUrl = window.location.pathname + "?set=" + newSet;
-          window.onbeforeunload = null; // Disable confirmation for intentional navigation
-          window.location.href = newUrl;
-        });
-      })();
-
-      window.onbeforeunload = function confirmExit() {
-        return "Přerušit test?";
-      };
+    <script src="scripts/study-picker.js"></script>
+    <script>
+      if (window.kopStudy.route.questions.length) {
+        window.onbeforeunload = function () { return "Přerušit test?"; };
+      }
     </script>
   </body>
 </html>
-

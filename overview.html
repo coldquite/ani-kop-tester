@@ -39,6 +39,8 @@
     <script type="text/javascript" src="scripts/image-paths.js"></script>
     <script type="text/javascript" src="scripts/question-sets.js"></script>
 
+    <script src="scripts/study-banks.js"></script>
+    <link rel="stylesheet" href="style/study-picker.css" />
     <link rel="stylesheet" href="style/main.css" />
 </head>
 
@@ -46,74 +48,24 @@
     <div class="max-w-5xl mx-auto px-4 py-8" ng-controller="PrehledController">
         <!-- Header -->
         <header class="mb-8">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                <div>
-                    <h1 class="text-2xl md:text-3xl font-bold text-slate-800">
-                        📚 Přehled otázek
-                    </h1>
-                    <p class="text-slate-600 mt-1">
-                        Celkem {{ filteredQuestions.length }} z {{ allQuestions.length }}
-                        otázek
-                    </p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <label class="text-slate-600 font-medium">Sada:</label>
-                    <select id="questionSetSelector"
-                        class="px-3 py-2 border-2 border-slate-200 rounded-xl bg-white text-slate-700 font-medium focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all cursor-pointer text-sm">
-                        <option value="midterm">Průběžný test · P1–P6</option>
-            <optgroup label="Studentské zprávy · rekonstrukce zadání a odpovědí">
-              <option value="report-2026-11-12-hulle">12. 11. · Hülle · rekonstrukce</option>
-              <option value="report-2026-11-11-wednesday">Středa 11. 11. · rekonstrukce</option>
-              <option value="report-ani-extra">ANI · další studentská sbírka · rekonstrukce</option>
-            </optgroup>
-            <option value="second">Druhá část semestru · P7–P12</option>
-            <option value="current">Aktuální témata · P1–P12</option>
-            <option value="all">Všechny otázky · včetně archivu</option>
-            <option value="archive">Starší témata · archiv</option>
-            <optgroup label="Jednotlivé přednášky 2026">
-              <option value="lecture-1">P1 · Úvod a kombinatorické problémy</option>
-              <option value="lecture-2">P2 · P, NP, co-NP a polynomiální hierarchie</option>
-              <option value="lecture-3">P3 · NP-úplnost a NP-těžkost</option>
-              <option value="lecture-4">P4 · Stavový prostor, lokální heuristiky, B&B</option>
-              <option value="lecture-5">P5 · SAT a SMT</option>
-              <option value="lecture-6">P6 · ILP a CSP</option>
-              <option value="lecture-7">P7 · Randomizované algoritmy</option>
-              <option value="lecture-8">P8 · Experimenty a parametrizované heuristiky</option>
-              <option value="lecture-9">P9 · Simulované ochlazování</option>
-              <option value="lecture-10">P10 · Simulovaná evoluce I</option>
-              <option value="lecture-11">P11 · Vícekriteriální a evoluční metody</option>
-              <option value="lecture-12">P12 · Globální metody</option>
-            </optgroup>
-            <optgroup label="Doplněk z historické přípravy NI-KOP · ověřte podle ANI-KOP 2026">
-              <option value="pdf-all">Všechny nové otázky z přípravy NI-KOP</option>
-              <option value="pdf-p1">P1 · Modelování a NPO</option>
-              <option value="pdf-p2">P2 · Třídy složitosti</option>
-              <option value="pdf-p3">P3 · Redukce a důkazy</option>
-              <option value="pdf-p4">P4 · Stavový prostor</option>
-            </optgroup>
-            <optgroup label="AI-generated · pouze tréninkové otázky (nikoli reálný test)">
-              <option value="ai-lecture-1">AI-generated · P1 Kombinatorické problémy</option>
-              <option value="ai-lecture-2">AI-generated · P2 P, NP, co-NP a polynomiální hierarchie</option>
-              <option value="ai-lecture-3">AI-generated · P3 NP-těžkost, NP-úplnost a redukce</option>
-              <option value="ai-lecture-4">AI-generated · P4 Stavový prostor, větve a hranice</option>
-              <option value="ai-lecture-5">AI-generated · P5 SAT a SMT</option>
-              <option value="ai-lecture-6">AI-generated · P6 ILP a CSP</option>
-              <option value="ai-all">AI-generated · všechny připravené přednášky</option>
-            </optgroup>
-                    </select>
-                </div>
-                <a id="testerLink" href="index.html"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition-colors shadow-sm">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M11 17l-5-5m0 0l5-5m-5 5h12" />
-                    </svg>
-                    Zpět na tester
-                </a>
-            </div>
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-800 mb-4">Přehled otázek</h1>
+            <section class="study-picker" data-study-picker data-other-page="index.html" aria-label="Výběr otázek">
+              <div class="study-top">
+                <nav class="study-modes" aria-label="Režim přípravy">
+                  <a id="mode-zapocet" data-mode="zapocet" href="?mode=zapocet">Zápočet</a>
+                  <a id="mode-zkouska" data-mode="zkouska" href="?mode=zkouska">Zkouška</a>
+                </nav>
+                <a class="study-peer" data-other-view href="index.html">Zpět na tester</a>
+              </div>
+              <div class="study-fields">
+                <label for="group-picker">Skupina otázek<select id="group-picker"></select></label>
+                <label for="set-picker">Sada<select id="set-picker"></select></label>
+              </div>
+              <p class="study-empty" hidden></p>
+            </section>
 
             <!-- Search and Filter -->
-            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-4 md:p-6">
+            <div data-question-content class="mt-4 bg-white rounded-2xl shadow-lg border border-slate-200 p-4 md:p-6">
                 <div class="flex flex-col md:flex-row gap-4">
                     <!-- Search Input -->
                     <div class="flex-1 relative">
@@ -135,11 +87,12 @@
                         </button>
                     </div>
                 </div>
+                <p ng-if="searchQuery" class="mt-3 text-sm text-slate-600" aria-live="polite">Nalezeno: {{ filteredQuestions.length }} z {{ allQuestions.length }}</p>
             </div>
         </header>
 
         <!-- Questions List -->
-        <main class="space-y-4">
+        <main data-question-content class="space-y-4">
             <article ng-repeat="q in filteredQuestions track by $index"
                 class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden transition-all duration-200">
                 <!-- Question Header (Clickable) -->
@@ -280,10 +233,7 @@
             "$scope",
             "$sce",
             function ($scope, $sce) {
-                // Get question set from URL parameter
-                var urlParams = new URLSearchParams(window.location.search);
-                var questionSet = window.kopQuestionSets.canonicalId(urlParams.get('set'));
-                var questionsSource = window.kopQuestionSets.getQuestions(questionSet);
+                var questionsSource = window.kopStudy.route.questions;
 
                 // Initialize data from questions array
                 $scope.allQuestions = questionsSource.map(function (q, index) {
@@ -393,29 +343,7 @@
         ]);
     </script>
 
-    <script type="text/javascript">
-        // Question set selector management
-        (function () {
-            var urlParams = new URLSearchParams(window.location.search);
-            var questionSet = window.kopQuestionSets.canonicalId(urlParams.get('set'));
-            var selector = document.getElementById('questionSetSelector');
-            var testerLink = document.getElementById('testerLink');
-            var testerLinkFooter = document.getElementById('testerLinkFooter');
-
-            window.kopQuestionSets.prepareSelector(selector, questionSet);
-
-            // Update tester links to preserve question set
-            testerLink.href = 'index.html?set=' + questionSet;
-            testerLinkFooter.href = 'index.html?set=' + questionSet;
-
-            // Handle selector change
-            selector.addEventListener('change', function () {
-                var newSet = this.value;
-                var newUrl = window.location.pathname + '?set=' + newSet;
-                window.location.href = newUrl;
-            });
-        })();
-    </script>
+    <script src="scripts/study-picker.js"></script>
 </body>
 
 </html>

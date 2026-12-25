@@ -229,8 +229,8 @@
         };
 
         (function () {
-            // Use activeQuestions set by question set selector, fallback to questions
-            var questionsSource = window.activeQuestions || questions;
+            // Both pages resolve the same mode + set; do not fall back across banks.
+            var questionsSource = window.kopStudy.route.questions;
             QUESTIONS = shuffleArray(questionsSource.slice()); // Clone to avoid modifying original
             $scope.setQuestions(QUESTIONS.pop());
         })();
