@@ -45,6 +45,7 @@ for (const id of credit) {
   for (const page of ['index.html','overview.html']) {
     const p = new URL(url(page, r.mode, r.id), 'https://example.test/').searchParams;
     assert.equal(resolve(p.get('mode'),p.get('set')).id, id);
+    assert.equal(p.get('v'),'source-scope-3');
   }
 }
 assert.equal(resolve(null, 'assessment').id, 'midterm');
@@ -57,7 +58,7 @@ assert.equal(resolve('zapocet', 'lecture-11').questions.length, 0);
 for (const value of ['assessment','exam','lecture-11','unknown',null]) {
   const r = resolve('zkouska', value);
   assert.equal(r.questions.length, 0); assert.equal(r.group, null);
-  assert.equal(url('index.html', r.mode, r.id), 'index.html?mode=zkouska');
+  assert.equal(url('index.html', r.mode, r.id), 'index.html?mode=zkouska&v=source-scope-3');
 }
 assert.equal(resolve('unknown', 'exam').questions.length, 0);
 for (const file of ['index.html','overview.html']) {

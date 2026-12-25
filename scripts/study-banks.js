@@ -73,6 +73,8 @@
         var query = new URLSearchParams();
         if (mode) query.set("mode", mode);
         if (id) query.set("set", id);
+        // Keep navigation on this UI revision even while GitHub Pages/CDN caches older HTML.
+        query.set("v", "source-scope-3");
         return path + "?" + query.toString();
     }
     var p = new URLSearchParams(global.location.search);
