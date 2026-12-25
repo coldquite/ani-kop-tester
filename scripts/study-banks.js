@@ -45,8 +45,18 @@
                 ].concat(lectures("lecture-", 7, 12))),
             read: legacy.getQuestions
         },
-        // Future exam sets must live here; never use the old "exam" file or the credit bank as fallback.
-        zkouska: {groups: [], read: function () { return []; }}
+        // Dedicated examination view. Only the audited historical selection is active here.
+        zkouska: {
+            groups: [
+                group("exam-historical", "Starší otázky z testeru",
+                    "Starší tester A. Sršně, vybráno podle zkoušky 2026. P9/P10 bez příkladů; P11 zatím bez otázek.",
+                    [set("exam-all-2026", "Všechny vybrané otázky · P7–P12")]
+                        .concat(Object.keys(global.kopExamSets.titles).map(function (lecture) {
+                            return set("exam-lecture-" + lecture, "P" + lecture + " · " + global.kopExamSets.titles[lecture]);
+                        })))
+            ],
+            read: global.kopExamSets.getQuestions
+        }
     };
     function resolve(mode, request) {
         if (mode && mode !== "zkouska" && mode !== "zapocet") {
@@ -74,7 +84,7 @@
         if (mode) query.set("mode", mode);
         if (id) query.set("set", id);
         // Keep navigation on this UI revision even while GitHub Pages/CDN caches older HTML.
-        query.set("v", "source-scope-3");
+        query.set("v", "exam-2026-p1");
         return path + "?" + query.toString();
     }
     var p = new URLSearchParams(global.location.search);
