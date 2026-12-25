@@ -28,6 +28,12 @@
         link.href = study.url(currentPage, mode, target.id);
         if (mode === r.mode && !r.outsideScope) link.setAttribute("aria-current", "page");
     });
+    var studyLinks = section.querySelectorAll("[data-learn-mode]");
+    Array.prototype.forEach.call(studyLinks, function (link) {
+        var learnMode = link.dataset.learnMode;
+        link.href = study.url(currentPage, r.mode, r.id, learnMode);
+        if (learnMode === study.studyMode) link.setAttribute("aria-current", "page");
+    });
     otherLink.href = study.url(otherPath, r.mode, r.id);
     if (!r.mode) otherLink.hidden = true;
     var footerLink = document.querySelector("#testerLinkFooter");
@@ -37,6 +43,11 @@
         var link = event.target.closest("a");
         if (!link) return;
         if (link.dataset.mode === r.mode && !r.outsideScope) { event.preventDefault(); return; }
+        if (link.dataset.learnMode) {
+            if (link.dataset.learnMode === study.studyMode) { event.preventDefault(); return; }
+            study.rememberStudyMode(link.dataset.learnMode);
+            write("focus", link.id);
+        }
         window.onbeforeunload = null;
         if (link.dataset.mode) write("focus", "mode-" + link.dataset.mode);
         if (link === scopeLink) write("focus", "scope-link");
@@ -114,6 +125,9 @@
         document.querySelectorAll("[data-question-content]").forEach(function (el) { el.remove(); });
         empty.textContent = !r.mode ? "Neznámý režim. Vyberte Zápočet nebo Zkoušku." : r.group ? "V této sadě zatím nejsou žádné otázky." : "Otázky ke zkoušce zatím nejsou k dispozici.";
         empty.hidden = false;
+        // A mode toggle cannot make a source/topic with no questions nonempty.
+        var learnControls = section.querySelector(".study-session-modes");
+        if (learnControls) learnControls.hidden = true;
     }
     var focus = read("focus");
     if (focus) {

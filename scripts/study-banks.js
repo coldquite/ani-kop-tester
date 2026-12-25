@@ -96,15 +96,31 @@
         group.sets.forEach(function (s) { bank.read(s.id).forEach(function (q) { unique.add(q); }); });
         return unique.size;
     }
-    function url(path, mode, id) {
+    var studyModeKey = "ani-kop:study-mode:v1";
+    function selectedStudyMode(query) {
+        var explicit = query.get("study");
+        if (explicit === "anki" || explicit === "normal") return explicit;
+        try { return global.localStorage.getItem(studyModeKey) === "anki" ? "anki" : "normal"; }
+        catch (_) { return "normal"; }
+    }
+    function rememberStudyMode(mode) {
+        if (mode === "anki" || mode === "normal") {
+            try { global.localStorage.setItem(studyModeKey, mode); } catch (_) {}
+        }
+    }
+    function url(path, mode, id, learnMode) {
         var query = new URLSearchParams();
         if (mode) query.set("mode", mode);
         if (id) query.set("set", id);
+        if (learnMode === "anki" || learnMode === "normal") query.set("study", learnMode);
+        else if (activeStudyMode === "anki" || p.get("study") === "normal") query.set("study", activeStudyMode);
         // Keep navigation on this UI revision even while GitHub Pages/CDN caches older HTML.
-        query.set("v", "exam-ai-2026-1");
+        query.set("v", "anki-2026-1");
         return path + "?" + query.toString();
     }
     var p = new URLSearchParams(global.location.search);
+    var activeStudyMode = selectedStudyMode(p);
     var route = resolve(p.get("mode"), p.get("set"));
-    global.kopStudy = {banks: banks, resolve: resolve, sourceCount: sourceCount, url: url, route: route};
+    global.kopStudy = {banks: banks, resolve: resolve, sourceCount: sourceCount, url: url, route: route,
+        studyMode: activeStudyMode, rememberStudyMode: rememberStudyMode};
 })(window);

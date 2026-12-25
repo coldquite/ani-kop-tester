@@ -132,6 +132,120 @@
         var tmpQQ;
 
         var QUESTIONS;
+        var srs = window.kopSRS, srsStore, srsDeck, ankiCurrent = null, ankiTimer = null;
+        $scope.ankiMode = window.kopStudy.studyMode === "anki" && !!srs;
+        $scope.ankiGrading = false;
+        $scope.ankiWarning = "";
+        var gradeTitles = {again: "Znovu", hard: "Těžké", good: "Dobré", easy: "Snadné"};
+
+        function clearForAnki() {
+            $scope.questionText = "";
+            $scope.note = "";
+            $scope.aiNote = "";
+            $scope.ss = false;
+            $scope.selection = [];
+            $scope.reset();
+        }
+
+        function scheduleWake(nextDue, now) {
+            if (ankiTimer !== null) window.clearTimeout(ankiTimer);
+            ankiTimer = nextDue === null ? null : window.setTimeout(function () {
+                ankiTimer = null;
+                if (window.document.visibilityState !== "hidden") {
+                    $scope.$evalAsync(function () { if (!$scope.ankiGrading) updateAnki(!ankiCurrent); });
+                }
+            }, Math.max(100, Math.min(2147483000, nextDue - now + 50)));
+        }
+
+        function updateAnki(advance) {
+            var now = Date.now(), view = srs.snapshot(srsDeck, srsStore, now);
+            $scope.ankiStats = {fresh: view.fresh.length, due: view.due.length, waiting: view.waiting.length,
+                invalid: view.invalid.length, reviewed: view.reviewed, total: srsDeck.length};
+            $scope.ankiNextAt = view.nextDue === null ? "" : new Date(view.nextDue).toLocaleString("cs-CZ",
+                {day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+            if (!view.invalid.length && $scope.ankiWarning.indexOf("Některé místní záznamy") === 0) $scope.ankiWarning = "";
+            if (view.invalid.length) {
+                $scope.ankiWarning = "Některé místní záznamy nelze přečíst (" + view.invalid.length +
+                    "). Původní pokrok zůstává nedotčen. Běžný režim je stále dostupný.";
+            }
+            if (advance || !ankiCurrent) {
+                clearForAnki();
+                ankiCurrent = view.due[0] || view.fresh[0] || null;
+                $scope.completed = !ankiCurrent;
+                if (ankiCurrent) {
+                    QUESTIONS = []; // ordinary quiz scoring stays isolated from interval review
+                    $scope.setQuestions(ankiCurrent.question);
+                    $scope.ankiGrades = srs.grades.map(function (grade) {
+                        return {key:grade,title:gradeTitles[grade],interval:srs.plan(ankiCurrent.record,grade,now).label};
+                    });
+                } else {
+                    $scope.ankiGrades = [];
+                }
+            }
+            scheduleWake(view.nextDue, now);
+        }
+
+        $scope.refreshAnki = function () {
+            if (!$scope.ankiMode || $scope.ankiGrading || ankiCurrent) return;
+            updateAnki(true);
+        };
+
+        $scope.rateAnki = function (grade) {
+            if (!$scope.ankiMode || !$scope.ss || !ankiCurrent || $scope.ankiGrading ||
+                srs.grades.indexOf(grade) < 0) return;
+            $scope.ankiGrading = true;
+            var current = ankiCurrent;
+            srsStore.grade(current.key, current.token, grade, Date.now()).then(function (result) {
+                $scope.$evalAsync(function () {
+                    $scope.ankiGrading = false;
+                    if (result.status === "saved" || result.status === "stale") {
+                        $scope.ankiWarning = result.status === "stale" ?
+                            "Tuto otázku mezitím ohodnotil jiný panel. Načten aktuální pokrok." : "";
+                        ankiCurrent = null;
+                        updateAnki(true);
+                        window.setTimeout(function () {
+                            if (!window.document.getElementById) return;
+                            var target = window.document.getElementById($scope.completed ? "anki-complete-title" : "active-question");
+                            if (target) target.focus();
+                        }, 0);
+                    } else {
+                        $scope.ankiWarning = "Pokrok nelze uložit. Zkuste to znovu nebo pokračujte v běžném režimu.";
+                    }
+                });
+            }).catch(function () {
+                $scope.$evalAsync(function () {
+                    $scope.ankiGrading = false;
+                    $scope.ankiWarning = "Pokrok nelze uložit. Zkuste to znovu.";
+                });
+            });
+        };
+
+        if ($scope.ankiMode) {
+            var lockApi;
+            try { lockApi = window.navigator && window.navigator.locks; } catch (_) {}
+            srsStore = srs.makeStore({storage: {
+                getItem: function (key) { return window.localStorage.getItem(key); },
+                setItem: function (key, value) { window.localStorage.setItem(key, value); }
+            }, locks: lockApi});
+            srsDeck = shuffleArray(srs.deck(window.kopStudy.route.mode, window.kopStudy.route.questions));
+            function wakeAnki(event) {
+                if (event && event.type === "storage" && event.key !== null && event.key.indexOf(srs.PREFIX) !== 0) return;
+                if (window.document.visibilityState !== "hidden") {
+                    $scope.$evalAsync(function () { if (!$scope.ankiGrading) updateAnki(!ankiCurrent); });
+                }
+            }
+            window.addEventListener("storage", wakeAnki);
+            window.addEventListener("focus", wakeAnki);
+            window.addEventListener("pageshow", wakeAnki);
+            window.document.addEventListener("visibilitychange", wakeAnki);
+            if ($scope.$on) $scope.$on("$destroy", function () {
+                if (ankiTimer !== null) window.clearTimeout(ankiTimer);
+                window.removeEventListener("storage", wakeAnki);
+                window.removeEventListener("focus", wakeAnki);
+                window.removeEventListener("pageshow", wakeAnki);
+                window.document.removeEventListener("visibilitychange", wakeAnki);
+            });
+        }
 
         $scope.reset = function () {
             $scope.userText = "";
@@ -195,6 +309,7 @@
             }
 
             // Shuffle answers to randomize their order
+            $scope.ankiNoCorrect = fin.length > 0 && fin.every(function (answer) { return !answer.isCorrect; });
             $scope.question = shuffleArray(fin);
             $scope.total = QUESTIONS.length;
         };
@@ -203,6 +318,16 @@
         $scope.solve = function (questions) {
 
             if ($scope.completed || $scope.ss) return;
+            // In Anki, reveal feedback only. Explicit confidence rating schedules the card.
+            if ($scope.ankiMode) {
+                $scope.ss = true;
+                window.setTimeout(function () {
+                    if (!window.document.getElementById) return;
+                    var target = window.document.getElementById($scope.textAnswer ? "anki-open-answer" : "anki-reveal-status");
+                    if (target) target.focus();
+                }, 0);
+                return;
+            }
             if ($scope.textAnswer) {
                 $scope.ss = true;
                 return;
@@ -251,6 +376,11 @@
         }
 
         $scope.restart = function () {
+            if ($scope.ankiMode) {
+                window.onbeforeunload = null;
+                updateAnki(true);
+                return;
+            }
             // Both pages resolve the same mode + set; do not fall back across banks.
             QUESTIONS = shuffleArray(window.kopStudy.route.questions.slice());
             $scope.totalErrors = $scope.totalOK = $scope.totalReviewed = 0;
@@ -261,24 +391,24 @@
         $scope.restart();
 
         $scope.nextOK = function () {
-            if ($scope.completed || !$scope.ss || !$scope.textAnswer || $scope.selfCheckOnly) return;
+            if ($scope.ankiMode || $scope.completed || !$scope.ss || !$scope.textAnswer || $scope.selfCheckOnly) return;
             $scope.totalOK++;
             advance();
         };
         $scope.nextWrong = function () {
-            if ($scope.completed || !$scope.ss || !$scope.textAnswer || $scope.selfCheckOnly) return;
+            if ($scope.ankiMode || $scope.completed || !$scope.ss || !$scope.textAnswer || $scope.selfCheckOnly) return;
             QUESTIONS.push(tmpQQ);
             QUESTIONS = shuffleArray(QUESTIONS);
             $scope.totalErrors++;
             advance();
         };
         $scope.nextSelfCheck = function () {
-            if ($scope.completed || !$scope.ss || !$scope.selfCheckOnly) return;
+            if ($scope.ankiMode || $scope.completed || !$scope.ss || !$scope.selfCheckOnly) return;
             $scope.totalReviewed++;
             advance();
         };
         $scope.next = function () {
-            if ($scope.completed || !$scope.ss || $scope.textAnswer) return;
+            if ($scope.ankiMode || $scope.completed || !$scope.ss || $scope.textAnswer) return;
             advance();
         };
 

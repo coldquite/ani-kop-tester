@@ -45,7 +45,7 @@ for (const id of credit) {
   for (const page of ['index.html','overview.html']) {
     const p = new URL(url(page, r.mode, r.id), 'https://example.test/').searchParams;
     assert.equal(resolve(p.get('mode'),p.get('set')).id, id);
-    assert.equal(p.get('v'),'exam-ai-2026-1');
+    assert.equal(p.get('v'),'anki-2026-1');
   }
 }
 assert.equal(resolve(null, 'assessment').id, 'midterm');
@@ -101,7 +101,7 @@ for (const value of ['assessment','exam','lecture-11','unknown',null]) {
   assert.equal(r.id,'exam-combined-all-2026');
   assert.equal(r.questions.length,149);
   assert.equal(r.outsideScope,false);
-  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-combined-all-2026&v=exam-ai-2026-1');
+  assert.equal(url('index.html', r.mode, r.id),'index.html?mode=zkouska&set=exam-combined-all-2026&v=anki-2026-1');
 }
 assert.equal(resolve('zapocet','exam-lecture-7').id,'midterm');
 assert.equal(resolve('zkouska','exam-lecture-11').questions.length,0);
@@ -205,6 +205,8 @@ assert.equal(auditLines.length,196);
 const selectedInAudit=auditLines.filter(line=>/^"[^"]+","vybráno(?:-opraveno)?",/.test(line)).map(line=>line.match(/^"([^"]+)"/)[1]);
 assert.deepEqual(selectedInAudit.sort(),Array.from(entries,x=>x.ref).sort());
 assert.equal(resolve('unknown', 'exam').questions.length, 0);
+assert.ok(url('overview.html','zkouska','exam-ai-lecture-11','anki').includes('study=anki'));
+assert.ok(url('index.html','zapocet','midterm','normal').includes('study=normal'));
 for (const file of ['index.html','overview.html']) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   assert.ok(html.includes('scripts/study-banks.js') && html.includes('scripts/study-picker.js'));

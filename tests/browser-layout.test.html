@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="cs">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOP browser layout test</title>
+<style>body{margin:1rem;font:15px system-ui}pre{white-space:pre-wrap}iframe{display:block;height:920px;border:1px solid #cbd5e1}#status{font-weight:600}</style></head>
+<body><h1>KOP · browser regression</h1><p>Read-only checks on the live page. Reveals an Anki answer for layout; does not grade or write progress.</p><pre id="status">Running…</pre><div id="view"></div>
+<script>
+(async function(){
+ const status=document.querySelector('#status'),view=document.querySelector('#view');let checks=0;
+ const log=s=>status.textContent+='\n'+s;
+ function verify(ok,msg){if(!ok)throw Error(msg); checks++}
+ async function until(f,label){const end=Date.now()+25000;while(Date.now()<end){try{if(f())return;}catch(_){}await new Promise(r=>setTimeout(r,60))}throw Error('Timeout: '+label)}
+ const routes=[
+   ['index.html','?mode=zkouska&study=normal',false,false,149],
+   ['index.html','?mode=zkouska&study=anki',true,false,149],
+   ['index.html','?mode=zapocet&set=midterm&study=anki',true,false,98],
+   ['overview.html','?mode=zkouska&study=anki',true,true,149]
+ ];
+ try{
+  for(const width of [320,375,768,1363])for(const [page,query,anki,overview,total] of routes){
+   view.replaceChildren();let frame=document.createElement('iframe');frame.style.width=width+'px';frame.src='../'+page+query+'&v=anki-2026-1';view.append(frame);
+   const w=frame.contentWindow;
+   await until(()=>w.location.href.includes(query)&&w.document.readyState==='complete'&&w.document.querySelector('#set-picker option')&&
+     (overview?w.document.querySelectorAll('main article').length===total:
+      (w.document.querySelector('main article h1')?.innerText.trim()||w.document.querySelector('main section:not(.ng-hide) h1')?.innerText.trim())),'page '+page+query);
+   const d=w.document, field=d.querySelector('.study-picker');
+   verify(w.innerWidth===width,'actual viewport '+width);
+   verify(d.documentElement.scrollWidth<=width+1,'horizontal overflow '+width+' '+page+' '+query+' got '+d.documentElement.scrollWidth);
+   verify(field.querySelectorAll('select').length===2,'two filters '+page+' '+query);
+   for(const select of field.querySelectorAll('select')){const r=select.getBoundingClientRect();verify(r.height>=42&&r.width>120,'control size '+width);}
+   if(overview) {
+      verify(d.querySelectorAll('main article').length===total,'overview count '+width);
+      verify(d.querySelector('[data-other-view]').href.includes('study=anki'),'study mode in peer link');
+   }else{
+      const selector=anki?'#learn-anki':'#learn-normal';verify(d.querySelector(selector).getAttribute('aria-current')==='page','active mode '+width);
+      verify(d.querySelectorAll('.study-session-modes a').length===2,'two learning modes');
+      const stats=d.querySelector('.anki-summary');verify(!!stats===anki,'only Anki summary '+width);
+      if(anki){
+        verify(stats.innerText.includes('nových')&&stats.innerText.includes('k opakování')&&stats.innerText.includes('naplánovaných'),'stats labels');
+        const reveal=d.querySelector('[ng-click="solve(selectedAnswers)"]');
+        if(reveal&&reveal.getBoundingClientRect().height>0){
+          reveal.click();await until(()=>d.querySelectorAll('.anki-grade-grid button').length===4,'Anki reveal grades');
+          for(const b of d.querySelectorAll('.anki-grade-grid button')){let r=b.getBoundingClientRect();verify(r.height>=48&&r.left>=0&&r.right<=width+1,'rating button bounds '+width);}
+          verify(d.documentElement.scrollWidth<=width+1,'reveal overflow '+width);
+        }
+      }
+   }
+   log('PASS '+width+'px '+page+' '+query);
+  }
+  status.textContent+='\nALL PASS ('+checks+' assertions)';
+ }catch(e){log('FAIL '+e.message)}
+})();
+</script></body></html>

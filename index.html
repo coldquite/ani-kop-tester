@@ -45,13 +45,14 @@
     <script type="text/javascript" src="scripts/reported-questions-2026-11.js"></script>
     <script type="text/javascript" src="scripts/image-paths.js"></script>
     <script type="text/javascript" src="scripts/question-sets.js"></script>
-    <script src="scripts/exam/wiki-exam-2026.js?v=exam-ai-2026-1"></script>
-    <script src="scripts/exam/exam-2026-selection.js?v=exam-ai-2026-1"></script>
-    <script src="scripts/exam/exam-editorial-2026.js?v=exam-ai-2026-1"></script>
-    <script src="scripts/exam/exam-ai-2026.js?v=exam-ai-2026-1"></script>
-    <script src="scripts/study-banks.js?v=exam-ai-2026-1"></script>
-    <link rel="stylesheet" href="style/study-picker.css?v=exam-ai-2026-1" />
-    <script type="text/javascript" src="scripts/app.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/exam/wiki-exam-2026.js?v=anki-2026-1"></script>
+    <script src="scripts/exam/exam-2026-selection.js?v=anki-2026-1"></script>
+    <script src="scripts/exam/exam-editorial-2026.js?v=anki-2026-1"></script>
+    <script src="scripts/exam/exam-ai-2026.js?v=anki-2026-1"></script>
+    <script src="scripts/study-banks.js?v=anki-2026-1"></script>
+    <link rel="stylesheet" href="style/study-picker.css?v=anki-2026-1" />
+    <script src="scripts/srs.js?v=anki-2026-1"></script>
+    <script type="text/javascript" src="scripts/app.js?v=anki-2026-1"></script>
 
     <link rel="stylesheet" href="style/main.css" />
   </head>
@@ -77,6 +78,10 @@
           <p id="study-provenance"></p>
           <a id="scope-link" href="?mode=zapocet&amp;set=archive"></a>
         </div>
+        <nav class="study-session-modes" aria-label="Režim učení">
+          <a id="learn-normal" data-learn-mode="normal" href="?study=normal">Náhodně</a>
+          <a id="learn-anki" data-learn-mode="anki" href="?study=anki">Anki</a>
+        </nav>
         <p class="study-empty" hidden></p>
       </section>
     </div>
@@ -84,7 +89,22 @@
       class="max-w-4xl mx-auto px-4 py-4"
       ng-controller="QuestionsController"
     >
-      <section ng-show="completed" class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm mb-6" aria-live="polite">
+      <section ng-if="ankiMode" class="anki-summary" aria-label="Pokrok ve vybraných otázkách">
+        <div class="anki-summary-row">
+          <span><b>{{ ankiStats.fresh }}</b> nových</span>
+          <span><b>{{ ankiStats.due }}</b> k opakování</span>
+          <span><b>{{ ankiStats.waiting }}</b> naplánovaných</span>
+          <span class="anki-reviewed">Procvičeno {{ ankiStats.reviewed }}/{{ ankiStats.total }}</span>
+        </div>
+        <p ng-if="ankiWarning" class="anki-warning" role="status">{{ ankiWarning }}</p>
+      </section>
+      <section ng-show="completed && ankiMode" class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm mb-6" aria-live="polite">
+        <h1 id="anki-complete-title" tabindex="-1" class="text-xl font-semibold text-slate-900">{{ ankiStats.invalid ? 'Některé záznamy nelze načíst' : 'Pro teď hotovo' }}</h1>
+        <p ng-if="ankiNextAt" class="mt-2 text-slate-600">Další opakování: {{ ankiNextAt }}.</p>
+        <p ng-if="!ankiNextAt && !ankiStats.invalid" class="mt-2 text-slate-600">Žádné otázky k opakování.</p>
+        <button type="button" ng-click="refreshAnki()" class="mt-4 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold">Obnovit frontu</button>
+      </section>
+      <section ng-show="completed && !ankiMode" class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm mb-6" aria-live="polite">
         <h1 class="text-xl font-semibold text-slate-900">Hotovo</h1>
         <p class="mt-2 text-slate-600">Všechny otázky této série jste prošli.</p>
         <button type="button" ng-click="restart()" class="mt-4 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold">Nová série</button>
@@ -95,7 +115,7 @@
       >
         <header class="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
           <p ng-if="questionOriginLabel" class="text-xs font-medium text-blue-100 mb-1">{{ questionOriginLabel }}</p>
-          <h1
+          <h1 id="active-question" tabindex="-1"
             class="text-lg md:text-xl font-semibold text-white leading-relaxed"
           >
             <span dynamic="questionText"></span>
@@ -115,14 +135,18 @@
           </div>
 
           <p ng-if="questionInstruction" class="text-sm text-slate-600 mb-4">{{questionInstruction}}</p>
+          <p ng-if="ankiMode && ss && !textAnswer" id="anki-reveal-status" tabindex="-1" class="text-sm font-medium text-slate-700 mb-3">
+            {{ ankiNoCorrect ? 'Žádná z možností není správná.' : 'Správné možnosti jsou označeny.' }}
+          </p>
           <form action="" role="form">
             <fieldset class="space-y-3">
               <div
                 ng-repeat="qu in question"
                 class="relative flex items-start p-4 rounded-xl border-2 transition-all duration-200 cursor-pointer select-none"
                 ng-class="{
-                             'border-red-400 bg-red-50': !isCorrect(qu) && ss,
-                             'border-green-400 bg-green-50': isCorrect(qu) && ss,
+                             'border-red-400 bg-red-50': !ankiMode && !isCorrect(qu) && ss,
+                             'border-green-400 bg-green-50': (ankiMode ? qu.isCorrect : isCorrect(qu)) && ss,
+                             'border-slate-200 bg-slate-50': ankiMode && ss && !qu.isCorrect,
                              'border-slate-200 hover:border-blue-300 hover:bg-blue-50/50': !ss,
                              'cursor-default': ss
                          }"
@@ -131,14 +155,20 @@
                 <div class="flex items-start gap-3 w-full">
                   <input
                     type="checkbox"
+                    ng-if="!ankiMode || !ss"
                     ng-disabled="ss"
                     ng-checked="selection.indexOf(qu) > -1"
                     class="mt-1 w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 focus:ring-2 transition-colors disabled:opacity-50 pointer-events-none"
                   />
-                  <span class="flex-1 text-slate-700" dynamic="qu.text"></span>
+                  <div class="flex-1 min-w-0">
+                    <span class="text-slate-700" dynamic="qu.text"></span>
+                    <p ng-if="ankiMode && ss" class="mt-1 text-xs font-medium" ng-class="qu.isCorrect ? 'text-green-800' : 'text-slate-500'">
+                      {{ qu.isCorrect ? 'Správná možnost' : 'Nesprávná možnost' }}<span ng-if="selection.indexOf(qu) !== -1"> · vaše volba</span>
+                    </p>
+                  </div>
 
                   <span
-                    ng-show="!isCorrect(qu) && ss"
+                    ng-show="!ankiMode && !isCorrect(qu) && ss"
                     class="flex-shrink-0 text-red-500"
                   >
                     <svg
@@ -201,7 +231,7 @@
             ></textarea>
 
             <div ng-if="ss" class="mt-4 space-y-4">
-              <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+              <div id="anki-open-answer" tabindex="-1" class="p-4 bg-slate-50 rounded-xl border border-slate-200">
                 <p class="text-slate-700" dynamic="textAnswer"></p>
                 <!-- Answer Image -->
                 <div ng-if="answerImage" class="mt-4">
@@ -215,8 +245,8 @@
                 </div>
               </div>
 
-              <button ng-if="selfCheckOnly" type="button" ng-click="nextSelfCheck()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl">Další otázka</button>
-              <nav ng-if="!selfCheckOnly"
+              <button ng-if="selfCheckOnly && !ankiMode" type="button" ng-click="nextSelfCheck()" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl">Další otázka</button>
+              <nav ng-if="!selfCheckOnly && !ankiMode"
                 class="flex gap-3"
                 role="group"
                 aria-label="Hodnocení odpovědi"
@@ -252,7 +282,7 @@
       </article>
 
       <!-- Action Buttons -->
-      <nav ng-hide="completed"
+      <nav ng-hide="completed || (ankiMode && ss)"
         class="flex flex-wrap gap-3 mb-6"
         role="group"
         aria-label="Ovládání testu"
@@ -276,13 +306,13 @@
               d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
-          Vyhodnotit
+          {{ ankiMode ? 'Zobrazit řešení' : 'Vyhodnotit' }}
         </button>
         <button
           type="button"
           ng-click="next()"
           ng-disabled="!ss"
-          ng-if="!textAnswer"
+          ng-if="!textAnswer && !ankiMode"
           class="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-slate-700 font-medium rounded-xl border-2 border-slate-200 hover:border-slate-300 transition-colors shadow-sm"
         >
           Další otázka
@@ -302,8 +332,16 @@
         </button>
       </nav>
 
+      <section ng-if="ankiMode && ss && !completed" class="anki-rating" role="group" aria-label="Hodnocení vybavení odpovědi">
+        <p>Jak dobře jste si odpověď vybavili?</p>
+        <div class="anki-grade-grid">
+          <button type="button" ng-repeat="g in ankiGrades" ng-click="rateAnki(g.key)" ng-disabled="ankiGrading" ng-class="'anki-grade-'+g.key">
+            <b>{{ g.title }}</b><span>{{ g.interval }}</span>
+          </button>
+        </div>
+      </section>
       <!-- Stats Section -->
-      <section
+      <section ng-if="!ankiMode"
         class="flex flex-wrap items-center justify-between gap-4 p-4 bg-white rounded-xl border border-slate-200 shadow-sm mb-8"
       >
         <div class="flex flex-wrap items-center gap-4">
@@ -341,7 +379,7 @@
 
       <!-- Answer Evaluation Legend -->
       <aside
-        ng-if="ss && !textAnswer"
+        ng-if="!ankiMode && ss && !textAnswer"
         class="flex flex-wrap items-center gap-4 p-4 bg-white rounded-xl border border-slate-200 shadow-sm mb-8 text-sm"
       >
         <span class="font-medium text-slate-600">Legenda vyhodnocení:</span>
@@ -372,10 +410,15 @@
 
       <!-- Footer -->
       <footer class="border-t border-slate-200 pt-6">
+        <details ng-if="ankiMode" class="anki-help">
+          <summary>Jak funguje Anki režim?</summary>
+          <p>Jednoduché intervalové opakování inspirované Anki, nikoli FSRS. Nejdřív splatné otázky, potom nové; bez denního limitu. Znovu: 10 minut; těžké: 30 minut u nové karty, jinak stejný interval; dobré a snadné posunou interval o jeden či dva stupně (1, 3, 7, 14, 30, 60 dní). Pokrok zůstává v tomto prohlížeči a nesynchronizuje se mezi zařízeními. Náhodný režim tento pokrok nemění.</p>
+        </details>
         <nav
           class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500"
         >
           <a
+            ng-if="!ankiMode"
             href="#"
             onclick="
               event.preventDefault();
@@ -384,7 +427,7 @@
             class="hover:text-blue-600 transition-colors"
             >Reset testeru</a
           >
-          <span class="hidden sm:inline">•</span>
+          <span ng-if="!ankiMode" class="hidden sm:inline">•</span>
           <a
             href="https://github.com/coldquite/ani-kop-tester"
             target="_blank"
@@ -397,7 +440,7 @@
       </footer>
     </main>
 
-    <script src="scripts/study-picker.js?v=exam-ai-2026-1"></script>
+    <script src="scripts/study-picker.js?v=anki-2026-1"></script>
     <script>
       if (window.kopStudy.route.questions.length) {
         window.onbeforeunload = function () { return "Přerušit test?"; };

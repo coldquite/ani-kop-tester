@@ -23,3 +23,34 @@
   .study-context p { flex-basis:100%; }
   .study-context a { margin-left:0; min-height:32px; }
 }
+
+
+/* Short single-purpose learning mode switch, with no second filter layer. */
+.study-session-modes:not([hidden]) { display:flex; width:100%; max-width:20rem; margin-top:.75rem; padding:3px; gap:2px; background:#e9eef5; border:1px solid #d6dee9; border-radius:12px; box-sizing:border-box; }
+.study-session-modes a { display:flex; flex:1 1 0; min-height:40px; align-items:center; justify-content:center; font-size:.875rem; font-weight:600; color:#475569; border-radius:9px; text-decoration:none; }
+.study-session-modes a[aria-current] { color:#fff; background:#1d4ed8; }
+.study-session-modes a:hover:not([aria-current]) { color:#1e40af; }
+.anki-summary { margin:0 0 .75rem; color:#475569; font-size:.875rem; line-height:1.5; }
+.anki-summary-row { display:flex; flex-wrap:wrap; gap:.3rem .9rem; align-items:center; }
+.anki-summary-row b { color:#1e293b; }
+.anki-reviewed { margin-left:auto; }
+.anki-warning { margin:.5rem 0 0; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:9px; padding:.55rem .65rem; }
+.anki-rating { margin:0 0 1.5rem; }
+.anki-rating p { margin:0 0 .5rem; font-size:.875rem; font-weight:600; color:#475569; }
+.anki-grade-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.55rem; }
+.anki-grade-grid button { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:52px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; padding:.4rem .3rem; line-height:1.3; color:#334155; font:inherit; }
+.anki-grade-grid button span { font-size:.75rem; color:#475569; }
+.anki-grade-grid button:focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
+.anki-grade-grid button:hover { background:#f8fafc; }
+.anki-grade-grid button:disabled { opacity:.55; cursor:wait; }
+.anki-grade-grid .anki-grade-again { border-color:#fecaca; color:#991b1b; }
+.anki-grade-grid .anki-grade-hard { border-color:#fed7aa; color:#9a3412; }
+.anki-grade-grid .anki-grade-good { border-color:#bbf7d0; color:#166534; }
+.anki-grade-grid .anki-grade-easy { border-color:#bfdbfe; color:#1d4ed8; }
+.anki-help { font-size:.8rem; color:#475569; margin-bottom:1rem; }
+.anki-help summary { cursor:pointer; font-weight:600; }
+.anki-help p { margin:.4rem 0 0; line-height:1.55; }
+@media (max-width:520px) {
+  .anki-grade-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .anki-reviewed { margin-left:0; flex-basis:100%; }
+}
